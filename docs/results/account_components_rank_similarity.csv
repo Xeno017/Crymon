@@ -1,0 +1,9 @@
+factor,split,mean_rank_correlation_to_current_level
+current_level,development,1.0
+prior30d_level,development,0.777703896345791
+within_asset_deviation,development,0.42143825280622493
+within_asset_zscore,development,0.42451752176952673
+current_level,validation,1.0
+prior30d_level,validation,0.824160301826442
+within_asset_deviation,validation,0.3739515562513489
+within_asset_zscore,validation,0.39874060597621375

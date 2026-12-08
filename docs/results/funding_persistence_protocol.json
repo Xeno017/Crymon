@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "type": "post-screen exploratory; reused2023-2024 only",
+  "mechanism": "persistent funding direction may be less sensitive to extreme individual settlements",
+  "scores": {
+    "carry_7d": "negative mean of hourly-forward normalized settled event rates over168h",
+    "funding_sign_persistence": "negative mean sign of normalized settled rates over168h",
+    "funding_median": "negative median normalized settled rate over168h"
+  },
+  "timing": "events must already be settled by signal-hour close; hourly ffill maximum12h",
+  "cost_bps": [
+    10,
+    30
+  ],
+  "warning": "post-screen test; reused splits; no fresh holdout or significance claim"
+}

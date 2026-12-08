@@ -1,0 +1,17 @@
+{
+  "status": "completed",
+  "endpoint": "https://s3.ap-northeast-1.amazonaws.com/data.binance.vision",
+  "root_prefix": "data/futures/um/monthly/klines/",
+  "source": "endpoint bucket discovered from official data.binance.vision directory HTML; standard regional S3 hostname",
+  "period": "2023-2024",
+  "scope": "all USDT archive prefixes",
+  "limitations": "retrospective directory only; SHA covers fetched XML, not archive contents; ETag is not SHA256; names not joined across rebrands; archive dates are not listing/delisting dates; no new return holdout",
+  "usdt_archive_prefixes": 930,
+  "requested_symbols": 930,
+  "errors": 0,
+  "historical_instruments": 384,
+  "omitted_from_fixed50": 334,
+  "verified_archive_contents": false,
+  "root_pagination_complete": true,
+  "symbol_pagination_complete": true
+}

@@ -1,0 +1,30 @@
+{
+  "status": "completed post-selection diagnostics; no new holdout",
+  "source_fingerprint": "993aa2ab38f913b199a67d8ddbebf415607cb95a0b2803bad0587edfb40aab27",
+  "study_plan_sha256": "4bf860486f61dec4bd5ad96a9c0877b384dcfd2d1135c33572c9685afc3b616a",
+  "timing": "60min assumed availability; same common mask plus backward control availability",
+  "scenarios": [
+    "raw_matched",
+    "residual_volume_volatility",
+    "residual_volume_volatility_carry (crowding only)",
+    "remove_development_top3"
+  ],
+  "development_top3_prefee": {
+    "carry_control": [
+      "SOLUSDT",
+      "RUNEUSDT",
+      "BCHUSDT"
+    ],
+    "accounts_crowding_contra": [
+      "RUNEUSDT",
+      "BCHUSDT",
+      "SOLUSDT"
+    ]
+  },
+  "fees_bps": [
+    10,
+    30
+  ],
+  "controls": "same-date cross-sectional percentile ranks: trailing168h quote turnover, trailing168h hourly return volatility, settled7d funding carry; intercept; OLS residual re-ranked by existing portfolio engine",
+  "limitations": "post-screen choice; reused periods; score controls do not enforce portfolio exposure neutrality; top3 removal is hindsight for development and uses no validation contributions; no replacement assets; daily theoretical fills"
+}

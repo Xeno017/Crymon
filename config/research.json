@@ -1,0 +1,23 @@
+{
+  "interval": "1h",
+  "start_month": "2023-01",
+  "end_month": "2025-12",
+  "symbols": [
+    "BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT",
+    "ADAUSDT", "DOGEUSDT", "AVAXUSDT", "LINKUSDT", "DOTUSDT",
+    "LTCUSDT", "BCHUSDT", "TRXUSDT", "ATOMUSDT", "NEARUSDT",
+    "ETCUSDT", "FILUSDT", "APTUSDT", "ARBUSDT", "OPUSDT",
+    "UNIUSDT", "AAVEUSDT", "SUSHIUSDT", "COMPUSDT", "SNXUSDT",
+    "CRVUSDT", "YFIUSDT", "1INCHUSDT", "ZRXUSDT", "BATUSDT",
+    "DASHUSDT", "ZECUSDT", "ALGOUSDT", "ICPUSDT", "VETUSDT",
+    "XLMUSDT", "HBARUSDT", "EGLDUSDT", "SANDUSDT", "MANAUSDT",
+    "AXSUSDT", "GALAUSDT", "ENJUSDT", "CHZUSDT", "LDOUSDT",
+    "RUNEUSDT", "KAVAUSDT", "KSMUSDT", "ZILUSDT", "IOTAUSDT"
+  ],
+  "forward_horizons_hours": [1, 4, 8, 24],
+  "development_end": "2024-06-30T23:00:00Z",
+  "validation_end": "2024-12-31T23:00:00Z",
+  "test_end": "2025-12-31T23:00:00Z",
+  "test_status": "consumed_2026-12-02",
+  "next_untouched_test_start": "2026-01-01T00:00:00Z"
+}

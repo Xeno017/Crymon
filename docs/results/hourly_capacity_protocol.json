@@ -1,0 +1,10 @@
+{
+  "type": "post-selection execution diagnostic; no new out-of-sample claim",
+  "signal": "unchanged daily7d funding ranking, top40,25% partial target",
+  "submission": "daily01UTC target; hourly quote budget from previous completed bar",
+  "fill": "min(submitted quantity,1% realized bar quote volume/VWAP); booked at bar close",
+  "funding": "actual events in bar paid on units held before close fills; hourly mark-open proxy",
+  "pending": "carried hourly; replaced at next daily target; liquidation limited the same way",
+  "unverified_funding_permitted": true,
+  "limitations": "bar VWAP is not an executable order-book fill; no nonlinear impact or margin liquidation; neutrality/gross are targets under incomplete fills"
+}

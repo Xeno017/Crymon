@@ -1,0 +1,9 @@
+{
+  "status": "post-screen descriptive diagnostics; all7 retained; no new holdout",
+  "curve_sha256": "3def7f24f02316617aed8492b0a30849dde77445707650abca86386eec0ae996",
+  "spanning": "net candidate return regressed on matched net carry-control return; intercept plus beta; Bartlett HAC lag7; no risk-free subtraction",
+  "paired_excess": "candidate minus matched carry daily net returns; NWlag7 and14day circular block bootstrap2000seed41",
+  "monthly": "compound within signal-date months; excess is arithmetic difference sum",
+  "leave_month_out": "delete each observed signal-date month from existing return series; do not rebuild holdings",
+  "limitations": "spanning is return correlation control, not asset-level risk neutralization; no multiple-testing significance claimed; no optimized combination; daily theoretical fills only; reused2023-2024"
+}

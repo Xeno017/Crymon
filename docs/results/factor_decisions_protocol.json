@@ -1,0 +1,13 @@
+{
+  "type": "retrospective inventory, not a prospective selection rule",
+  "studies": [
+    "positioning_divergence",
+    "funding_shock",
+    "leverage_fragility",
+    "funding_persistence"
+  ],
+  "candidate_count": 10,
+  "gates": "positive10/30bps both reused splits plus positive14day bootstrap paired-excess lower bound both splits",
+  "passing_candidates": 0,
+  "warning": "all evaluated on repeatedly used data; a passing row would still need a new prospective holdout; source coverage and benchmark differ by study"
+}

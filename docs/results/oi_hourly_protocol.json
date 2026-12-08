@@ -1,0 +1,10 @@
+{
+  "status": "completed post-selection diagnostics; no new holdout",
+  "source_fingerprint": "993aa2ab38f913b199a67d8ddbebf415607cb95a0b2803bad0587edfb40aab27",
+  "study_plan_sha256": "4bf860486f61dec4bd5ad96a9c0877b384dcfd2d1135c33572c9685afc3b616a",
+  "choice": "account crowding chosen after screen for positive returns in both splits; compare matched carry;60min assumed availability, not optimized",
+  "daily_reconciliation": "all four10bps daily curves reproduced to1e-12 before hourly replay",
+  "scenarios": "1m USDT capital,1% prior/realized hourly quote-volume caps,10/30bps; all two factors/two splits retained",
+  "execution": "same hourly ledger as funding capacity study; funding on pre-fill units; VWAP fill at hour close; residual liquidation positions disclosed",
+  "limitations": "reused2023-2024; publication times assumed; fixed survivors; no margin/liquidation or order-book impact model; per-asset attribution before fees and arithmetic, not compounded"
+}

@@ -1,0 +1,8 @@
+{
+  "type": "post-selection diagnostics; all periods already consumed",
+  "score": "unchanged7d settled-funding rank",
+  "delays": "original01UTC,02UTC,03UTC; each holding window exactly24h",
+  "mark_uncertainty": "actual event-hour low/high chosen adversely for position sign",
+  "capacity": "trade notional / last fully observed hour quote volume; illustrative 1%/5% thresholds; no execution cap applied",
+  "limitations": "hourly execution proxy; not an order-book simulator; not a new validation gate"
+}

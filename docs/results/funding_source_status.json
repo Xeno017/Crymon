@@ -1,0 +1,14 @@
+{
+  "audit_date": "2026-12-03",
+  "status": "unresolved_funding_event_gaps",
+  "suspect_gap_end_utc": "2026-06-24T08:00:00.005000Z",
+  "symbols": ["AXSUSDT", "ENJUSDT", "KAVAUSDT", "ZILUSDT", "ZRXUSDT"],
+  "observed_gap_hours": 8,
+  "adjacent_declared_interval_hours": 4,
+  "official_history_api": "all five urllib requests timed out; independent curl check also timed out",
+  "official_daily_archives": "all five corresponding daily fundingRate archive requests returned unavailable",
+  "browser_assisted_check": "both browser and native helper failed to initialize; no source content obtained",
+  "original_frozen_record": "preserved unchanged; verified hash before and after strict evaluation rejection",
+  "policy": "strict evaluation refuses gaps; provisional replays are labeled and written separately; no rate imputed",
+  "interpretation": "Neither an omitted record nor an actual skipped payment has been established"
+}

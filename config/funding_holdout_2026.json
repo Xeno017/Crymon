@@ -1,0 +1,18 @@
+{
+  "status": "frozen_before_holdout_download",
+  "frozen_date": "2026-12-03",
+  "factor": "carry_7d",
+  "formula": "negative mean over last168 hourly observations of last settled funding_rate/funding_interval_hours",
+  "universe": "fixed50 in config/research.json; observable futures quote volume top40; funding freshness12h",
+  "signal_time": "close of hour00UTC",
+  "entry": "next hour01UTC open",
+  "exit": "next day01UTC open",
+  "portfolio": "cross-sectional rank centered, gross<=1 net0, daily25pct partial adjustment",
+  "cost_bps": 10,
+  "stress_cost_bps": 30,
+  "warmup_start": "2025-12-01",
+  "test_start": "2026-01-01",
+  "test_end_signal": "2026-11-29",
+  "acceptance": "positive net return, NW lag7 t>1.96 and 14day block-bootstrap mean CI lower>0 at10bps; positive net at30bps; no redesign using test",
+  "caveats": "conditional fixed-universe test; no margin liquidation model; hourly mark approximation; not proof of investment suitability"
+}

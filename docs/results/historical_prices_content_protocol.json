@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "type": "source-content audit only; no returns, listing dates or executable exits inferred",
+  "objects_sha256": "6521d3b2882cb6c8c5821e5cba69097d3e746ad7d3d4695fd8e8561760486c61",
+  "archives": 6035,
+  "content_errors": 0,
+  "source_rows": 4323682,
+  "zero_quote_rows": 230369,
+  "positive_quote_instruments": 377,
+  "all_zero_quote_archives": 297,
+  "limitations": "positive archived volume is not live tradability proof; no historical listing/exit announcements verified; rebrands remain separate; no funding or marks added;384 inventory is not384 tested factors"
+}

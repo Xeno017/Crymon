@@ -1,0 +1,14 @@
+{
+  "status": "frozen_before_new_prospective_records",
+  "created_date_local": "2026-12-05",
+  "purpose": "observe funding carry without retrospective selection or order routing",
+  "universe": "fixed50 in config/research.json; top40 by backward168 completed hourly futures quote turnover",
+  "signal": "negative mean of most recently settled fundingRate/fundingIntervalHours across168 completed hours",
+  "decision": "capture must start and finish in UTC01:00-02:00 after hour00 closes; actual decision timestamp is capture completion time; only earlier receipts are allowed",
+  "target": "rank center to net0, gross1; adjust25 percent toward target daily",
+  "execution": "paper only; earliest target execution UTC02:00 after a valid capture; cap hourly participation at1 percent of prior completed quote turnover and realized fill at1 percent of current bar quote turnover; hour VWAP proxy; funding on pre-fill units",
+  "fees_bps_one_way": [10, 30],
+  "minimum_source_checks": ["record response receipt UTC timestamp and body SHA256", "record exchange event timestamp and declared funding interval", "reject missing funding events, stale bars and nonpositive prices", "never backfill a signal from a later archive", "persist rejected decisions as abstentions"],
+  "acceptance": "prospective period must be defined before first signal and contain at least180 daily decisions; positive net at30bps, paired excess over matched no-signal benchmark with14-day block-bootstrap lower bound above zero, and no open liquidation residual",
+  "status_limitations": "2026 archive test consumed and has five unverified funding gaps; public fapi API currently timed out from this environment; this file is a protocol, not an operating live monitor or a new result"
+}

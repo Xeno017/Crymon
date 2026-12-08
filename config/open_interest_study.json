@@ -1,0 +1,15 @@
+{
+  "status": "exploratory_rules_written_before_return_evaluation",
+  "date": "2026-12-03",
+  "universe": "same50 fixed USDT pairs; top40 by backward7d futures quote turnover",
+  "period": "2023-2024 only; 2026 excluded",
+  "availability_assumptions_minutes": [10, 60],
+  "max_staleness_after_assumed_availability_minutes": 20,
+  "candidates": ["carry_control", "oi_deleveraging_1d", "oi_deleveraging_7d", "carry_x_oi_growth", "accounts_crowding_contra", "top_position_minus_accounts", "oi_to_turnover_contra"],
+  "hypotheses": "low OI growth may reflect reduced leverage risk; funding crowding may interact with OI growth; positioning ratios may identify crowded sides",
+  "portfolio": "unchanged daily25pct partial adjustment, gross target1 net0, actual funding payments,10bps one way",
+  "selection_policy": "retain all7 definitions and both timing assumptions; no sign flipping based on validation",
+  "interaction_definition": "funding percentile ranks centered by cross-sectional mean, multiplied by OI growth percentile rank, within observable top40; tied funding scores imply zero interaction",
+  "limitations": "reused development/validation; fixed survivors; assumed publication lag is not archived proof; source units and valuation provenance remain partly unconfirmed",
+  "sources": ["https://github.com/binance/binance-public-data/issues/211", "https://github.com/binance/binance-public-data/issues/491", "https://github.com/binance/binance-public-data/issues/509"]
+}

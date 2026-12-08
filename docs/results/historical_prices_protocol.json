@@ -1,0 +1,14 @@
+{
+  "status": "completed",
+  "type": "source verification only; no return evaluation",
+  "objects_sha256": "6521d3b2882cb6c8c5821e5cba69097d3e746ad7d3d4695fd8e8561760486c61",
+  "requests": 6035,
+  "instruments": 384,
+  "period": "2023-2024",
+  "integrity": "official per-archive SHA256 plus ZIP CRC; independent historical_universe cache",
+  "limitations": "archive presence is not tradability; source schema, empty/stale/zero-volume bars, funding coverage and exit ownership still require audit; no joining renamed contracts",
+  "verified": 6035,
+  "unavailable": 0,
+  "errors": 0,
+  "directory_size_disagreements": 0
+}

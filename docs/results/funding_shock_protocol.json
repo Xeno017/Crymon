@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "type": "post-screen exploratory; reused2023-2024 only",
+  "mechanism": "unexpected funding rise may indicate crowded new longs and subsequent deleveraging",
+  "scores": {
+    "carry_7d": "negative mean normalized settled funding over168h",
+    "funding_shock_1d": "negative(last24h mean minus prior168h mean)",
+    "funding_shock_7d": "negative(last168h mean minus prior720h mean)"
+  },
+  "cost_bps": [
+    10,
+    30
+  ],
+  "portfolio": "original top40/25% partial/gross1/net0 and actual event funding",
+  "warning": "windows and signs are economic hypotheses chosen after prior research; no new holdout or significance claim"
+}

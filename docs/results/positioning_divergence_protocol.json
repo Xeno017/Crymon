@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "type": "post-screen exploratory; reused2023-2024 only",
+  "hypotheses": {
+    "broad_vs_top_contra": "negative log broad-account ratio plus log top-position ratio; retail crowding conditional on larger traders",
+    "top_account_vs_position": "log top-position ratio minus log top-account ratio; large-trader sizing divergence",
+    "top_position_contra": "negative log top-position ratio; large-position crowding reversal"
+  },
+  "delay_minutes": 60,
+  "fees_bps": [
+    10,
+    30
+  ],
+  "sample": "same50 fixed assets; shared complete-case metrics/price/funding observations; existing daily ledger",
+  "warning": "signs are economic hypotheses chosen after earlier results; no fresh holdout or multiple-search significance claim",
+  "source_fingerprint": "993aa2ab38f913b199a67d8ddbebf415607cb95a0b2803bad0587edfb40aab27",
+  "original_study_plan_sha256": "4bf860486f61dec4bd5ad96a9c0877b384dcfd2d1135c33572c9685afc3b616a"
+}

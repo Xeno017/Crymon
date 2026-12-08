@@ -1,0 +1,8 @@
+{
+  "status": "completed",
+  "type": "post-result attribution; no new candidate or selection",
+  "source": "carry_7d 10bps historical curves and separately labeled 2026 provisional curves",
+  "arithmetic": "component sums are daily return contributions; not compounded counterfactuals",
+  "2026_warning": "five 2026-06-24 funding gaps unresolved; provisional only",
+  "reconciliation": "price+funding-cost=net for each period, tolerance 1e-10"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "type": "post-screen exploratory; reused2023-2024 only",
+  "mechanism": "OI quantity growth unsupported by quote turnover may mark fragile leverage",
+  "signals": {
+    "fragility_1d": "negative log(OI_t/OI_t-24h) plus log(quote24h/quote_prior24h)",
+    "fragility_7d": "negative log(OI_t/OI_t-168h) plus log(quote7d/quote_prior7d)"
+  },
+  "timing": "60min assumed metrics availability; exact hourly shifts, no forward outcomes in scores",
+  "cost_bps": [
+    10,
+    30
+  ],
+  "portfolio": "matched top40, daily25% partial, actual funding payments",
+  "warning": "post-screen choice and fixed signs; no new holdout or significance claim",
+  "source_fingerprint": "993aa2ab38f913b199a67d8ddbebf415607cb95a0b2803bad0587edfb40aab27",
+  "original_study_plan_sha256": "4bf860486f61dec4bd5ad96a9c0877b384dcfd2d1135c33572c9685afc3b616a"
+}

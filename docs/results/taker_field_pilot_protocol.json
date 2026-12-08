@@ -1,0 +1,8 @@
+{
+  "type": "source-only pilot, no return screening",
+  "period": "January2024, fixed50",
+  "comparison": "mean log archived5m ratio grouped to ending hour vs log kline taker-buy quote / taker-sell quote for same completed hour",
+  "timing": "2023-24 end-label interpretation from user report in official source repository; not exchange confirmation; prospective use requires delayed publication assumption",
+  "source_issue": "https://github.com/binance/binance-public-data/issues/491",
+  "limitations": "correlation does not prove exact numerator/denominator units or live availability; hourly ratio of sums differs from mean of5m ratios"
+}
