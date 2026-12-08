@@ -248,3 +248,31 @@ unresolved funding gaps and failed frozen statistical gate remain binding.
 The change in component mix across periods weakens a simple carry-income
 story; it does not create a new factor. See carry_mechanism.csv and
 carry_mechanism_months.csv.
+
+## Official premium-index dislocation follow-up
+
+The 50-asset January 2024 pilot had 744 exact hourly premium observations per
+symbol, with official SHA-256 and ZIP CRC checks. A full 2023-2024 source pull
+verified 1,198 of 1,200 month/symbol archives; ARB's two pre-listing months
+were unavailable. Premium-index quote-volume fields were zero and were not used
+for liquidity. A fixed premium mean-reversion score lost 14.48% in development
+and 0.22% in reused validation at 10bps, and lost 31.53%/8.06% at 30bps.
+It underperformed matched carry in both periods and is rejected. This is an
+exploratory historical comparison, not a new holdout. Details and source links
+are in FACTOR_RESEARCH_PROGRAM.md.
+
+## Countertrend shock and future liquidation confirmation
+
+A fixed hourly price/volume proxy for a sharp adverse move during an existing
+trend was studied on reused 2023-2024 data. Uptrend dips had +1.45% mean
+next-24h original-trend-signed futures price return (1,711 events) and +1.19
+percentage points against same-coin/month/trend high-volume hours without
+the adverse shock. A one-hour delayed entry still averaged +1.41% before
+funding and fees. The matched excess was positive in 2023 and 2024, but a
+month-level 2024 bootstrap interval crossed zero. Downtrend spikes showed
+negative original-trend continuation, not a symmetric short signal.
+
+No historical actual liquidation data were joined: the official live stream
+samples one largest order per symbol per second, while complete historical
+archives were not verified. The finding is a price-only lead, not a
+liquidation-confirmed or investable factor. See SHAKEOUT_LIQUIDATION_STUDY.md.

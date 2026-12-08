@@ -61,11 +61,14 @@ def main():
     parser.add_argument("--start", default="2023-01")
     parser.add_argument("--end", default="2024-12")
     parser.add_argument("--manifest", default="derivatives_manifest.csv")
+    parser.add_argument("--kinds", nargs="+", default=["fundingRate", "klines", "markPriceKlines"],
+                        choices=["fundingRate", "klines", "markPriceKlines", "premiumIndexKlines",
+                                 "indexPriceKlines"])
     args = parser.parse_args()
     config = json.loads((ROOT / "config/research.json").read_text())
     jobs = [(s, str(m), k) for s in config["symbols"]
             for m in pd.period_range(args.start, args.end, freq="M")
-            for k in ("fundingRate", "klines", "markPriceKlines")]
+            for k in args.kinds]
     records = []
     with ThreadPoolExecutor(max_workers=10) as pool:
         futures = [pool.submit(download, *job) for job in jobs]

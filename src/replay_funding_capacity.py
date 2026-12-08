@@ -65,7 +65,8 @@ def summarize(result, capital):
     m["total_return"] = float(ledger.equity.iloc[-1] / capital - 1)
     return {**m, "max_gross": ledger.gross.max(), "max_abs_net": ledger.net.abs().max(),
             "price_pnl_usdt": ledger.price_pnl.sum(), "funding_pnl_usdt": ledger.funding_pnl.sum(),
-            "fees_usdt": ledger.fee.sum(), "fill_count": len(result.fills),
+            "fees_usdt": ledger.fee.sum(), "slippage_usdt": ledger.slippage.sum(),
+            "fill_count": len(result.fills),
             "max_realized_participation": result.fills.bar_participation.max(),
             "median_fill_delay_hours": result.fills.delay_hours.median(),
             "p95_fill_delay_hours": result.fills.delay_hours.quantile(0.95),
@@ -78,8 +79,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--allow-unverified-funding", action="store_true",
                         help="Permit explicitly provisional diagnostics; not validated returns")
+    parser.add_argument("--spread-bps", type=float, default=0.0,
+                        help="Full bid/ask spread stress; half charged on each fill")
+    parser.add_argument("--impact-eta", type=float, default=0.0,
+                        help="Uncalibrated impact multiplier on prior-bar volatility times sqrt(participation)")
     args = parser.parse_args()
     out = ROOT / "outputs"
+    stress_suffix = (f"_spread{args.spread_bps:g}_eta{args.impact_eta:g}"
+                     if args.spread_bps or args.impact_eta else "")
     rows = []
     for label, start_month, end_month, splits in [
         ("research", "2023-01", "2024-12", [("development", "2023-02-01", "2024-06-29"),
@@ -102,7 +109,9 @@ def main():
                 (10_000_000, 0.01, "cap1pct_10m"),
             ]:
                 result = hourly_replay(*truncated, start=start, liquidation_start=liquidation,
-                    initial_capital=capital, participation=participation, fee_bps=10)
+                    initial_capital=capital, participation=participation, fee_bps=10,
+                    spread_bps=args.spread_bps, impact_eta=args.impact_eta)
+                scenario += stress_suffix
                 row = {"dataset": label, "split": split, "scenario": scenario,
                        "funding_quality": "unverified_gaps" if audit.unverified_gaps.sum() else "interval_checks_passed",
                        "initial_capital_usdt": capital, **summarize(result, capital)}
@@ -114,16 +123,18 @@ def main():
                 result.residual_units.to_csv(out / f"{stem}_residual.csv")
                 print(split, scenario, f"return={row['total_return']:.4f}",
                       f"closed={row['terminal_closed']}", flush=True)
-    pd.DataFrame(rows).to_csv(out / "hourly_capacity_results.csv", index=False)
-    (out / "hourly_capacity_protocol.json").write_text(json.dumps({
+    pd.DataFrame(rows).to_csv(out / f"hourly_capacity_results{stress_suffix}.csv", index=False)
+    (out / f"hourly_capacity_protocol{stress_suffix}.json").write_text(json.dumps({
         "type": "post-selection execution diagnostic; no new out-of-sample claim",
         "signal": "unchanged daily7d funding ranking, top40,25% partial target",
         "submission": "daily01UTC target; hourly quote budget from previous completed bar",
         "fill": "min(submitted quantity,1% realized bar quote volume/VWAP); booked at bar close",
+        "spread_bps": args.spread_bps,
+        "impact_eta": args.impact_eta,
         "funding": "actual events in bar paid on units held before close fills; hourly mark-open proxy",
         "pending": "carried hourly; replaced at next daily target; liquidation limited the same way",
         "unverified_funding_permitted": args.allow_unverified_funding,
-        "limitations": "bar VWAP is not an executable order-book fill; no nonlinear impact or margin liquidation; neutrality/gross are targets under incomplete fills",
+        "limitations": "bar VWAP and spread/impact stress are not calibrated executable fills; no order-book depth or margin liquidation; neutrality/gross are targets under incomplete fills",
     }, indent=2), encoding="utf-8")
     print(pd.DataFrame(rows).to_string(index=False), flush=True)
 

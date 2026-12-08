@@ -1,5 +1,8 @@
 import hashlib
 
+import pytest
+from pandas import Timestamp
+
 from capture_prospective_signal import capture_stem, get_json, parse_symbol
 
 
@@ -31,8 +34,6 @@ def test_public_response_is_preserved_and_hashed(tmp_path):
 
 
 def test_public_funding_interval_gap_is_rejected():
-    from pandas import Timestamp
-    import pytest
 
     bars = [[0, "1", "1", "1", "1", "0", 0, "100"]]
     events = [{"symbol": "BTCUSDT", "fundingTime": 0, "fundingRate": "0.01"},
@@ -43,8 +44,6 @@ def test_public_funding_interval_gap_is_rejected():
 
 
 def test_missing_four_hour_event_cannot_look_like_legitimate_eight_hour_interval():
-    from pandas import Timestamp
-    import pytest
 
     events = [{"symbol": "BTCUSDT", "fundingTime": h * 3600000, "fundingRate": "0.01"}
               for h in (0, 4, 8, 16, 20)]
@@ -54,7 +53,6 @@ def test_missing_four_hour_event_cannot_look_like_legitimate_eight_hour_interval
 
 
 def test_off_window_probe_does_not_consume_scheduled_daily_slot():
-    from pandas import Timestamp
 
     early = capture_stem(Timestamp("2026-12-06T00:59:59.123456Z"))
     scheduled = capture_stem(Timestamp("2026-12-06T01:03:00Z"))

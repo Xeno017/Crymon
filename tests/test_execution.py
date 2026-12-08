@@ -95,3 +95,28 @@ def test_large_current_volume_cannot_enlarge_prior_hour_submission_budget():
     first_fill_end = frames[0].index[2]
     first_fills = result.fills.loc[result.fills.timestamp == first_fill_end]
     np.testing.assert_allclose(first_fills.quantity.abs(), 0.1)
+
+
+def test_spread_is_charged_on_entry_and_liquidation_and_reconciles():
+    frames = fixture_frames()
+    day = frames[0].index[0]
+    result = hourly_replay(*frames, start=day + pd.Timedelta(hours=1),
+        liquidation_start=day + pd.Timedelta(hours=3), initial_capital=100,
+        participation=None, alpha=1, fee_bps=0, spread_bps=20)
+    assert len(result.fills) == 4
+    np.testing.assert_allclose(result.fills.adverse_bps, 10)
+    np.testing.assert_allclose(result.ledger.price_pnl, 0)
+    assert np.isclose(result.ledger.slippage.sum(), 0.2)
+    assert np.isclose(result.ledger.equity.iloc[-1], 99.8)
+
+
+def test_impact_uses_completed_prior_bar_and_realized_participation():
+    frames = list(fixture_frames())
+    frames[1].iloc[0] = 110
+    day = frames[0].index[0]
+    result = hourly_replay(*frames, start=day + pd.Timedelta(hours=1),
+        liquidation_start=day + pd.Timedelta(hours=3), initial_capital=100,
+        participation=None, alpha=1, fee_bps=0, impact_eta=1)
+    first = result.fills.loc[result.fills.timestamp == day + pd.Timedelta(hours=2)]
+    expected = np.log(1.1) * np.sqrt(0.05) * 10_000
+    np.testing.assert_allclose(first.adverse_bps, expected)

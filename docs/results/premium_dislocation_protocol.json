@@ -1,0 +1,14 @@
+{
+  "status": "completed",
+  "type": "post-screen exploratory; reused 2023-2024 only",
+  "candidate": "negative(last24 completed premium-index close median minus preceding720h median, separated by24h)",
+  "control": "existing seven-day settled funding score on identical date/asset mask",
+  "universe": "fixed50; backward liquidity top40; complete-case common mask",
+  "execution": "UTC00 bar completes UTC01; historical entry UTC01; next UTC01 exit",
+  "cost_bps_one_way": [
+    10,
+    30
+  ],
+  "funding": "actual historical event cash flow",
+  "limits": "premium index is not executable spot/perp spread; fixed survivors; no fresh holdout"
+}

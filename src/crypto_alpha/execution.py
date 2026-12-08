@@ -25,7 +25,7 @@ class ReplayResult:
 def hourly_replay(opens, closes, base_volume, quote_volume, funding_cash_per_unit,
                   daily_scores, daily_eligible, start, liquidation_start,
                   initial_capital=100_000.0, participation=0.01, fee_bps=10.0,
-                  alpha=0.25):
+                  alpha=0.25, spread_bps=0.0, impact_eta=0.0):
     """Target quantities persist until filled, replaced, or liquidated.
 
     Price/funding P&L is cash. Quantities only change when a fill occurs.
@@ -34,6 +34,10 @@ def hourly_replay(opens, closes, base_volume, quote_volume, funding_cash_per_uni
     """
     if initial_capital <= 0 or fee_bps < 0 or not 0 < alpha <= 1:
         raise ValueError("Invalid capital, fee or adjustment")
+    if not np.isfinite(spread_bps) or spread_bps < 0:
+        raise ValueError("spread_bps must be finite and nonnegative")
+    if not np.isfinite(impact_eta) or impact_eta < 0:
+        raise ValueError("impact_eta must be finite and nonnegative")
     if participation is not None and not 0 < participation <= 1:
         raise ValueError("participation must be in (0,1] or None")
     reference_index, columns = opens.index, opens.columns
@@ -109,18 +113,33 @@ def hourly_replay(opens, closes, base_volume, quote_volume, funding_cash_per_uni
             volume_limit = np.minimum(submitted_limit, realized_limit)
         fill = np.sign(pending) * np.minimum(np.abs(pending), volume_limit)
         fill[~tradable] = 0
+        # Stress scenario only: the prior completed bar supplies volatility.
+        prior_sigma = np.zeros(len(columns))
+        if i > 0:
+            prior_valid = (op[i - 1] > 0) & (cl[i - 1] > 0)
+            prior_sigma[prior_valid] = np.abs(np.log(cl[i - 1, prior_valid] /
+                                                     op[i - 1, prior_valid]))
+        participation_realized = np.divide(np.abs(fill) * vwap, qv[i],
+                                           out=np.zeros(len(columns)), where=tradable)
+        adverse_bps = spread_bps / 2 + (impact_eta * prior_sigma *
+                                         np.sqrt(participation_realized) * 10_000)
+        execution_price = vwap * (1 + np.sign(fill) * adverse_bps / 10_000)
+        if np.any((np.abs(fill) > 1e-12) & (execution_price <= 0)):
+            raise ValueError(f"Nonpositive execution price at {t}")
         before_q = q.copy()
         funding = float(before_q @ np.nan_to_num(fc[i]))
         inside_price = float(before_q @ (p_close - p_open))
         fill_mark = float(fill @ (p_close - vwap))
-        notional = np.abs(fill) * vwap
+        slippage = float(np.abs(fill) @ (vwap * adverse_bps / 10_000))
+        notional = np.abs(fill) * execution_price
         fee = float(notional.sum() * fee_bps / 10_000)
         q += fill
-        equity += funding + inside_price + fill_mark - fee
+        equity += funding + inside_price + fill_mark - fee - slippage
         if equity <= 0:
             raise ValueError(f"Insolvent at bar close {t}")
         price_pnl = gap + inside_price + fill_mark
-        if not np.isclose(equity - equity_before, price_pnl + funding - fee, atol=1e-7):
+        if not np.isclose(equity - equity_before, price_pnl + funding - fee - slippage,
+                          atol=1e-7):
             raise AssertionError("Cash ledger does not reconcile")
         previous_close = p_close.copy()
         gross = float(np.abs(q) @ p_close / equity)
@@ -129,15 +148,16 @@ def hourly_replay(opens, closes, base_volume, quote_volume, funding_cash_per_uni
         traded = np.abs(fill) > 1e-12
         for k in np.flatnonzero(traded):
             fill_rows.append((t + pd.Timedelta(hours=1), order_time, columns[k],
-                fill[k], vwap[k], notional[k], notional[k] / qv[i, k],
+                fill[k], execution_price[k], notional[k], participation_realized[k],
+                adverse_bps[k],
                 (t + pd.Timedelta(hours=1) - order_time) / pd.Timedelta(hours=1)))
-        rows.append((t + pd.Timedelta(hours=1), equity, price_pnl, funding, fee,
+        rows.append((t + pd.Timedelta(hours=1), equity, price_pnl, funding, fee, slippage,
                      equity / equity_before - 1, gross, net, remaining, liquidating))
         if liquidating and np.abs(q).max() < 1e-12:
             break
-    ledger = pd.DataFrame(rows, columns=["timestamp", "equity", "price_pnl", "funding_pnl", "fee",
+    ledger = pd.DataFrame(rows, columns=["timestamp", "equity", "price_pnl", "funding_pnl", "fee", "slippage",
         "return", "gross", "net", "pending_notional", "liquidating"]).set_index("timestamp")
     fills = pd.DataFrame(fill_rows, columns=["timestamp", "order_time", "symbol", "quantity", "price",
-                                            "notional", "bar_participation", "delay_hours"])
+                                            "notional", "bar_participation", "adverse_bps", "delay_hours"])
     orders = pd.DataFrame(order_rows, columns=["timestamp", "type", "requested_notional", "cancelled_notional"])
     return ReplayResult(ledger, fills, orders, pd.Series(q, index=columns, name="units"))

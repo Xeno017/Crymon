@@ -3,9 +3,6 @@
 **Repository:** [Xeno017/Crymon](https://github.com/Xeno017/Crymon)  
 **Status:** research and paper-trading infrastructure; no validated profitable strategy or live order execution.
 
-**Repository:** [Xeno017/Crymon](https://github.com/Xeno017/Crymon)  
-**Status:** research and paper-trading infrastructure; no validated profitable strategy or live order execution.
-
 A reproducible study of 50 Binance USDT assets: price/volume, order flow,
 perpetual funding and spot/perpetual basis. The project keeps failed hypotheses,
 models transaction costs and funding cash flows, and records when a holdout
@@ -37,10 +34,20 @@ negative. Execution-delay diagnostics retain +16.16%/+15.75% at one/two hours,
 but capacity checks expose an additional problem: at a modeled initial $1m,
 14.03% of daily rebalance orders exceed 1% of the previous hour's quote volume.
 Flat 10bps costs therefore do not establish implementable returns at that scale.
-Margin/liquidation, market impact and a cash-yield benchmark remain
+Margin/liquidation, calibrated market impact and a cash-yield benchmark remain
 unmodeled. The fixed asset list still has selection/survivorship limitations.
 
+**Historical-universe audit:** On 2024-06-01 UTC, 261 instrument names had a
+complete positive-volume trailing 168-hour window; 211 were outside the fixed
+50. On 2024-12-01, the counts were 318 and 268. These are retrospective data
+candidates, not confirmed tradable assets. Historical trading-status evidence
+and executable delisting exits are still missing, so the new universe module
+authorizes zero assets for trading from these archives alone. No strategy
+returns have been recomputed on this broader universe.
+
 [Research ledger](docs/RESEARCH_LEDGER.md) ·
+[Next factor research program](docs/FACTOR_RESEARCH_PROGRAM.md) ·
+[Shakeout and liquidation hypothesis](docs/SHAKEOUT_LIQUIDATION_STUDY.md) ·
 [Methods](docs/RESEARCH_METHODOLOGY.md) ·
 [Result chart](docs/results/funding_research.png) ·
 [Detailed Chinese report](docs/results/funding_research_report.html)
@@ -58,7 +65,10 @@ unmodeled. The fixed asset list still has selection/survivorship limitations.
 - An equal-base-quantity spot-long/perpetual-short carry comparator.
 - Per-coin attribution, quarterly analysis, cost and concentration diagnostics.
 - Hourly partial-fill paper replay, persistent/cancelled orders and constrained
-  liquidation with disclosed residual positions.
+  liquidation with disclosed residual positions; optional spread and
+  uncalibrated impact stress with a separate slippage cash ledger.
+- A point-in-time universe eligibility gate that does not equate historical
+  archives or nonzero volume with verified exchange trading status.
 - Automated accounting, timing and attribution tests; GitHub Actions CI.
 
 ## Installation and verification
@@ -72,6 +82,22 @@ python -m pip install -e ".[dev]"
 pytest -q -p no:cacheprovider
 ruff check --config pyproject.toml src tests
 ```
+
+Audit historical data candidates for a decision time (requires verified local
+historical archives):
+
+```bash
+python src/report_pit_universe.py --decision 2024-06-01T01:00:00Z
+```
+
+Optional execution stress (scenario assumptions, not calibrated estimates):
+
+```bash
+python src/replay_funding_capacity.py --spread-bps 10 --impact-eta 0.5
+```
+
+This command stops on unresolved 2026 funding gaps unless explicitly run as
+a provisional diagnostic with `--allow-unverified-funding`.
 
 ## Reproduce the funding study
 

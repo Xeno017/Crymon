@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "type": "exploratory price-only proxy; reused 2023-2024",
+  "trend": "previous24h close return excluding current shock, sign fixed before shock",
+  "event": "current1h return opposed to trend by at least 2.5 times prior168h hourly volatility; prior trend at least 1 daily volatility; current quote volume at least twice prior24h median",
+  "entry": "next hour open proxy plus a one-extra-hour delayed-entry stress",
+  "horizons_hours": [
+    4,
+    24
+  ],
+  "outcome": "pre-shock trend sign times forward futures price return; excludes funding and costs",
+  "sampling": "first event per symbol after a 24h cooldown; all event hours allowed",
+  "matched_control": "same symbol, calendar month and prior-trend direction, strong trend and at least2x volume, without adverse shock; descriptive only",
+  "warning": "no historical liquidation observations; this is not a liquidation factor or a tradable backtest"
+}

@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "source": "official Binance USD-M monthly premiumIndexKlines 1h",
+  "period": "2024-01",
+  "assets": 50,
+  "expected_hours_per_asset": 744,
+  "source_checks": "official SHA-256 manifest, ZIP CRC, unique exact hourly grid, finite close",
+  "field_warning": "premium-index kline quote_volume is zero; use futures trade klines for liquidity",
+  "inference_limit": "coverage and numerical plausibility only; no predictive or trading result"
+}

@@ -1,0 +1,13 @@
+{
+  "decision_utc": "2024-12-01T01:00:00+00:00",
+  "archived_instrument_names": 384,
+  "data_candidates": 318,
+  "data_candidates_outside_fixed50": 268,
+  "tradable_eligible": 0,
+  "status_evidence": "none",
+  "source_archives_rehashed": 714,
+  "content_manifest_sha256": "4068aa9f7d27aada6622bcf1a39c02513b50fcd217e395784f3e459ebbda3c51",
+  "inventory_sha256": "652495ad2884264d90b48301cd96a6bcff5c4eb25d87b63fde8240fbb610d55d",
+  "config_sha256": "d475037ab5046225083e97a9a2307ae1eb9e8781790f60d386b2d83f63c3877f",
+  "limitation": "Retrospective archive activity only; no historical exchange status or executable exits verified. No returns recomputed."
+}
