@@ -1,0 +1,9 @@
+Common valid weeks 103/103
+anchor avg bps {'price': 14.4, 'funding': 1.54, 'net10': 12.25, 'net30': 4.88} avg turnover 0.369 prior 1h volume proxy meets target 103
+mom28 avg bps {'price': 12.93, 'funding': 1.49, 'net10': 5.87, 'net30': -11.24} avg turnover 0.855 prior 1h volume proxy meets target 103
+mom364 avg bps {'price': -45.23, 'funding': 1.7, 'net10': -47.15, 'net30': -54.37} avg turnover 0.361 prior 1h volume proxy meets target 103
+Anchor by year {2024: -0.74, 2025: 10.61} and half {'2024H1': 54.4, '2024H2': -55.88, '2025H1': 35.09, '2025H2': -14.85}; 95% [-55.83,+58.71], trim best 3 -11.10
+Anchor vs mom28 +16.11 [-99.25,+100.38]
+Anchor vs mom364 +59.25 [-3.30,+118.44]
+Highest contributions (before costs, bps/week) {'BNBUSDT': 11.63, 'DOTUSDT': 8.71, 'XRPUSDT': 8.29}
+Research gate: fail

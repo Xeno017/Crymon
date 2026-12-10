@@ -151,6 +151,10 @@ XGBoost over equal weights. A separate [OI interaction pilot](docs/REBOUND_OI_PI
 compares main effects against an interaction on common dated inputs. Funding
 remains a control for this programme.
 
+[2026-12-10 research update](docs/FACTOR_SCREEN_20261210.md) records the
+cross-year results, why the 52-week-high screen failed, and new point-in-time
+universe and liquidation-data evidence. No candidate passed the stability gate.
+
 ## Earlier exploratory rounds
 
 The50-asset open-interest/positioning screen is complete:36,459 daily archives

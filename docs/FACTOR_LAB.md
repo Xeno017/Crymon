@@ -9,6 +9,9 @@ evidence. A null evidence field means this entry does not assert a tested result
 An EWM window is its span, not a hard cutoff. Funding and basis are control or
 explanatory features in the rebound programme, not a new carry strategy.
 
+See the [December 10 research update](FACTOR_SCREEN_20261210.md) for frozen
+weekly screens, research-only risk results and the liquidation data audit.
+
 From the repository root, after the normal editable install:
 
 ```bash
