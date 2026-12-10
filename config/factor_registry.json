@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "factors": [
+    {
+      "id": "mom_4h",
+      "family": "momentum",
+      "formula": "close[t]/close[t-4]-1",
+      "inputs": [
+        "close"
+      ],
+      "window_hours": 4,
+      "availability": "After the UTC-indexed one-hour source bar closes; use no later data.",
+      "implementation": "src/crypto_alpha/factors.py",
+      "status": "exploratory",
+      "evidence": null,
+      "conclusion": null
+    },
+    {
+      "id": "mom_24h",
+      "family": "momentum",
+      "formula": "close[t]/close[t-24]-1",
+      "inputs": [
+        "close"
+      ],
+      "window_hours": 24,
+      "availability": "After the UTC-indexed one-hour source bar closes; use no later data.",
+      "implementation": "src/crypto_alpha/factors.py",
+      "status": "exploratory",
+      "evidence": null,
+      "conclusion": null
+    },
+    {
+      "id": "mom_168h",
+      "family": "momentum",
+      "formula": "close[t]/close[t-168]-1",
+      "inputs": [
+        "close"
+      ],
+      "window_hours": 168,
+      "availability": "After the UTC-indexed one-hour source bar closes; use no later data.",
+      "implementation": "src/crypto_alpha/factors.py",
+      "status": "exploratory",
+      "evidence": null,
+      "conclusion": null
+    },
+    {
+      "id": "reversal_4h",
+      "family": "reversal",
+      "formula": "-(close[t]/close[t-4]-1)",
+      "inputs": [
+        "close"
+      ],
+      "window_hours": 4,
+      "availability": "After the UTC-indexed one-hour source bar closes; use no later data.",
+      "implementation": "src/crypto_alpha/factors.py",
+      "status": "exploratory",
+      "evidence": null,
+      "conclusion": null
+    },
+    {
+      "id": "rv_24h",
+      "family": "volatility",
+      "formula": "sample_std(hourly_close_return, 24 hours, min 18)",
+      "inputs": [
+        "close"
+      ],
+      "window_hours": 24,
+      "availability": "After the UTC-indexed one-hour source bar closes; use no later data.",
+      "implementation": "src/crypto_alpha/factors.py",
+      "status": "exploratory",
+      "evidence": null,
+      "conclusion": null
+    },
+    {
+      "id": "volume_surprise_24h",
+      "family": "order_flow",
+      "formula": "zscore(log(quote_volume), 24 hours, min 18, including current bar)",
+      "inputs": [
+        "quote_volume"
+      ],
+      "window_hours": 24,
+      "availability": "After the UTC-indexed one-hour source bar closes; use no later data.",
+      "implementation": "src/crypto_alpha/factors.py",
+      "status": "exploratory",
+      "evidence": null,
+      "conclusion": null
+    },
+    {
+      "id": "taker_pressure_24h",
+      "family": "order_flow",
+      "formula": "EWM(2*taker_buy_quote_volume/quote_volume-1, span=24, min=12, adjust=False)",
+      "inputs": [
+        "taker_buy_quote_volume",
+        "quote_volume"
+      ],
+      "window_hours": 24,
+      "availability": "After the UTC-indexed one-hour source bar closes; use no later data.",
+      "implementation": "src/crypto_alpha/factors.py",
+      "status": "exploratory",
+      "evidence": null,
+      "conclusion": null
+    },
+    {
+      "id": "vol_adjusted_mom_24h",
+      "family": "momentum",
+      "formula": "mom_24h/(rv_24h*sqrt(24))",
+      "inputs": [
+        "close"
+      ],
+      "window_hours": 24,
+      "availability": "After the UTC-indexed one-hour source bar closes; use no later data.",
+      "implementation": "src/crypto_alpha/factors.py",
+      "status": "exploratory",
+      "evidence": null,
+      "conclusion": null
+    },
+    {
+      "id": "shock_reversal_4h",
+      "family": "reversal",
+      "formula": "reversal_4h*max(volume_surprise_24h,0)",
+      "inputs": [
+        "close",
+        "quote_volume"
+      ],
+      "window_hours": 24,
+      "availability": "After the UTC-indexed one-hour source bar closes; use no later data.",
+      "implementation": "src/crypto_alpha/factors.py",
+      "status": "exploratory",
+      "evidence": null,
+      "conclusion": null
+    },
+    {
+      "id": "btc_residual_mom_24h",
+      "family": "momentum",
+      "formula": "sum24(asset_return-beta168*BTC_return), min 18, rolling beta needs 84 pairs",
+      "inputs": [
+        "close",
+        "BTCUSDT.close"
+      ],
+      "window_hours": 192,
+      "availability": "After the UTC-indexed one-hour source bar closes; use no later data.",
+      "implementation": "src/crypto_alpha/factors.py",
+      "status": "exploratory",
+      "evidence": null,
+      "conclusion": null
+    },
+    {
+      "id": "reversal_1d",
+      "family": "reversal",
+      "formula": "-(close[t]/close[t-24]-1)",
+      "inputs": [
+        "close"
+      ],
+      "window_hours": 24,
+      "availability": "After the UTC-indexed one-hour source bar closes; use no later data.",
+      "implementation": "src/search_factors.py",
+      "status": "exploratory",
+      "evidence": null,
+      "conclusion": null
+    },
+    {
+      "id": "trend_28d_skip1d",
+      "family": "momentum",
+      "formula": "close[t-24]/close[t-672]-1",
+      "inputs": [
+        "close"
+      ],
+      "window_hours": 672,
+      "availability": "After the UTC-indexed one-hour source bar closes; use no later data.",
+      "implementation": "src/search_factors.py",
+      "status": "exploratory",
+      "evidence": null,
+      "conclusion": null
+    },
+    {
+      "id": "low_vol_7d",
+      "family": "volatility",
+      "formula": "-sample_std(hourly_close_return,168 hours)",
+      "inputs": [
+        "close"
+      ],
+      "window_hours": 168,
+      "availability": "After the UTC-indexed one-hour source bar closes; use no later data.",
+      "implementation": "src/search_factors.py",
+      "status": "exploratory",
+      "evidence": null,
+      "conclusion": null
+    },
+    {
+      "id": "low_illiquidity_7d",
+      "family": "liquidity",
+      "formula": "-mean168(abs(hourly_close_return)/(quote_volume/1e6))",
+      "inputs": [
+        "close",
+        "quote_volume"
+      ],
+      "window_hours": 168,
+      "availability": "After the UTC-indexed one-hour source bar closes; use no later data.",
+      "implementation": "src/search_factors.py",
+      "status": "exploratory",
+      "evidence": null,
+      "conclusion": null
+    },
+    {
+      "id": "buy_absorption",
+      "family": "order_flow",
+      "formula": "cross-sectional pct_rank(2*sum168(taker_buy_quote_volume)/sum168(quote_volume)-1) minus pct_rank(7d return)",
+      "inputs": [
+        "close",
+        "quote_volume",
+        "taker_buy_quote_volume"
+      ],
+      "window_hours": 168,
+      "availability": "After the UTC-indexed one-hour source bar closes; use no later data.",
+      "implementation": "src/search_orderflow.py",
+      "status": "exploratory",
+      "evidence": null,
+      "conclusion": null
+    },
+    {
+      "id": "carry_7d",
+      "family": "derivatives",
+      "formula": "-mean168(last settled funding rate / its settlement interval in hours)",
+      "inputs": [
+        "last_funding_rate",
+        "funding_interval_hours",
+        "calc_time"
+      ],
+      "window_hours": 168,
+      "availability": "Settlement before bar close; forward-fill tolerated for at most 12h. Historical timing is not a verified receipt time.",
+      "implementation": "src/research_derivatives.py",
+      "status": "control",
+      "evidence": "docs/RESEARCH_LEDGER.md",
+      "conclusion": "Failed the full frozen gate; 2026 archive figures are provisional due to unverified cash flows."
+    },
+    {
+      "id": "basis_reversal_1d",
+      "family": "derivatives",
+      "formula": "-mean24(perpetual_close/spot_close-1)",
+      "inputs": [
+        "perpetual_close",
+        "spot_close"
+      ],
+      "window_hours": 24,
+      "availability": "After the UTC-indexed one-hour source bar closes; use no later data.",
+      "implementation": "src/research_derivatives.py",
+      "status": "exploratory",
+      "evidence": "docs/results/derivatives_search.csv",
+      "conclusion": "Exploratory historical replay only."
+    },
+    {
+      "id": "premium_reversion",
+      "family": "derivatives",
+      "formula": "-(median of latest 24 hourly premium closes minus median of preceding 720)",
+      "inputs": [
+        "premium_index_close"
+      ],
+      "window_hours": 744,
+      "availability": "After the UTC-indexed one-hour source bar closes; use no later data.",
+      "implementation": "src/research_premium_dislocation.py",
+      "status": "rejected",
+      "evidence": "docs/FACTOR_RESEARCH_PROGRAM.md",
+      "conclusion": "Failed cost and incremental gates in reused 2023–2024. Do not tune the sign or windows on these results."
+    },
+    {
+      "id": "oi_deleveraging_1d",
+      "family": "positioning",
+      "formula": "-log(sum_open_interest[t]/sum_open_interest[t-24])",
+      "inputs": [
+        "sum_open_interest"
+      ],
+      "window_hours": 24,
+      "availability": "Historical assumption: aligned metrics after 10 or 60 minutes, max 20 minutes after assumed availability. Publication times not verified.",
+      "implementation": "src/crypto_alpha/metrics.py",
+      "status": "exploratory",
+      "evidence": "docs/OPEN_INTEREST_STUDY.md",
+      "conclusion": "A screened feature under timing assumptions, not confirmed alpha."
+    },
+    {
+      "id": "accounts_crowding_contra",
+      "family": "positioning",
+      "formula": "-log(count_long_short_ratio[t])",
+      "inputs": [
+        "count_long_short_ratio"
+      ],
+      "window_hours": 0,
+      "availability": "Historical assumption: aligned metrics after 10 or 60 minutes, max 20 minutes after assumed availability. Publication times not verified.",
+      "implementation": "src/crypto_alpha/metrics.py",
+      "status": "exploratory",
+      "evidence": "docs/OPEN_INTEREST_STUDY.md",
+      "conclusion": "Research candidate; weak incremental evidence and concentration risk."
+    },
+    {
+      "id": "log_reversal_4h",
+      "family": "reversal",
+      "formula": "-log(close[t]/close[t-4])",
+      "inputs": [
+        "close"
+      ],
+      "window_hours": 4,
+      "availability": "After hourly UTC bar close; pilot waits one hour before entry.",
+      "implementation": "src/research_rebound_pilot.py",
+      "status": "control",
+      "evidence": "docs/REBOUND_PILOT.md",
+      "conclusion": "Matched simple reversal control; gross +0.13 bps/day before costs on reused pilot history."
+    },
+    {
+      "id": "lower_wick",
+      "family": "reversal",
+      "formula": "(min(open,close)-low)/(high-low)",
+      "inputs": [
+        "open",
+        "high",
+        "low",
+        "close"
+      ],
+      "window_hours": 1,
+      "availability": "After hourly UTC bar close; pilot waits one hour before entry.",
+      "implementation": "src/research_rebound_pilot.py",
+      "status": "exploratory",
+      "evidence": "docs/REBOUND_PILOT.md",
+      "conclusion": "Did not clear the incremental or cost gates on the small reused pilot."
+    },
+    {
+      "id": "selling_absorption",
+      "family": "order_flow",
+      "formula": "lower_wick * (1-taker_buy_quote_volume/quote_volume)",
+      "inputs": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "taker_buy_quote_volume",
+        "quote_volume"
+      ],
+      "window_hours": 1,
+      "availability": "After hourly UTC bar close; pilot waits one hour before entry.",
+      "implementation": "src/research_rebound_pilot.py",
+      "status": "exploratory",
+      "evidence": "docs/REBOUND_PILOT.md",
+      "conclusion": "Wick-weighted proxy did not clear incremental or cost gates."
+    },
+    {
+      "id": "selling_absorption_clv",
+      "family": "order_flow",
+      "formula": "max(0,1-2*taker_buy_quote_volume/quote_volume)*(close-low)/(high-low)",
+      "inputs": [
+        "high",
+        "low",
+        "close",
+        "taker_buy_quote_volume",
+        "quote_volume"
+      ],
+      "window_hours": 1,
+      "availability": "After hourly UTC bar close; pilot waits one hour before entry.",
+      "implementation": "src/research_rebound_pilot.py",
+      "status": "exploratory",
+      "evidence": "docs/REBOUND_PILOT.md",
+      "conclusion": "Exploratory extension: +8.27 bps/day gross versus reversal, interval crosses zero; absolute return after 10 bps one-way is negative."
+    }
+  ]
+}

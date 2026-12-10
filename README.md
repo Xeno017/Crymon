@@ -68,7 +68,9 @@ returns have been recomputed on this broader universe.
   liquidation with disclosed residual positions; optional spread and
   uncalibrated impact stress with a separate slippage cash ledger.
 - A point-in-time universe eligibility gate that does not equate historical
-  archives or nonzero volume with verified exchange trading status.
+  archives or nonzero volume with verified exchange trading status. Status
+  observations require explicit time zones; conflicting records at the latest
+  observation time exclude the instrument rather than letting row order decide.
 - Automated accounting, timing and attribution tests; GitHub Actions CI.
 
 ## Installation and verification
@@ -135,6 +137,17 @@ python src/report_funding.py
 
 Do not redesign the strategy against this test and continue calling it
 untouched. The original freeze is in `config/funding_holdout_2026.json`.
+
+## Factor Lab and rebound research
+
+[Factor Lab V1](docs/FACTOR_LAB.md) catalogs 24 explicitly defined features and
+adds a same-time rank-correlation audit plus purged rolling comparison of
+equal weights, Ridge and XGBoost. The [2024 rebound pilot](docs/REBOUND_PILOT.md)
+tested the lower wick and two selling-absorption proxies on 49 matched
+historical decisions. None cleared the cost and incremental gates. The CLV
+absorption proxy was directionally interesting before costs but not a validated
+factor. The small retrospective ML comparison found no case for preferring
+XGBoost over equal weights. Funding remains a control for this programme.
 
 ## Earlier exploratory rounds
 
