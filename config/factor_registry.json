@@ -357,6 +357,21 @@
       "status": "exploratory",
       "evidence": "docs/REBOUND_PILOT.md",
       "conclusion": "Exploratory extension: +8.27 bps/day gross versus reversal, interval crosses zero; absolute return after 10 bps one-way is negative."
+    },
+    {
+      "id": "oi_flush_4h",
+      "family": "positioning",
+      "formula": "-log(sum_open_interest[lagged latest]/sum_open_interest[lagged latest minus 4h])",
+      "inputs": [
+        "sum_open_interest",
+        "create_time"
+      ],
+      "window_hours": 4,
+      "availability": "Only before the decision under assumed 60/120 minute lags and 10 minute cutoff staleness; receipt time unverified.",
+      "implementation": "src/research_rebound_oi_pilot.py",
+      "status": "exploratory",
+      "evidence": "docs/REBOUND_OI_PILOT.md",
+      "conclusion": "All 252 OI archives verified, but only 6 matched dates cleared the common mask; the predeclared minimum of 8 forbids a performance conclusion."
     }
   ]
 }

@@ -1,8 +1,8 @@
 # Crymon Factor Lab V1
 
-The [registry](../config/factor_registry.json) indexes 24 explicitly defined
+The [registry](../config/factor_registry.json) indexes 25 explicitly defined
 features across seven families. It covers the original core panel and selected
-research-script factors, plus four pilot features. It is not an exhaustive
+research-script factors, plus five pilot features. It is not an exhaustive
 archive and does not imply tradable alpha. Entries record formula, required
 source fields, lookback, availability, implementation, decision and supporting
 evidence. A null evidence field means this entry does not assert a tested result.
@@ -71,7 +71,8 @@ Reproduction: Python 3.12, pandas 3.1.2, scikit-learn 1.10.0 and XGBoost CPU
    when OI contracts during an adverse price move. Use contract-count or
    base-unit OI, not USD notional that mechanically falls with price. Compare
    reversal, each main effect and the interaction on the exact same dates and
-   assets, with delayed OI publication assumptions. This has not been tested.
+   assets, with delayed OI publication assumptions. See the [first OI interaction
+   pilot](REBOUND_OI_PILOT.md) for the fixed protocol and its outcome.
 2. **Historical breadth and exits before performance claims.** Require
    timestamped listing/trading/delisting evidence and executable exits before
    using the expanded historical universe; asset archives alone are not proof.

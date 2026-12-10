@@ -140,14 +140,16 @@ untouched. The original freeze is in `config/funding_holdout_2026.json`.
 
 ## Factor Lab and rebound research
 
-[Factor Lab V1](docs/FACTOR_LAB.md) catalogs 24 explicitly defined features and
+[Factor Lab V1](docs/FACTOR_LAB.md) catalogs 25 explicitly defined features and
 adds a same-time rank-correlation audit plus purged rolling comparison of
 equal weights, Ridge and XGBoost. The [2024 rebound pilot](docs/REBOUND_PILOT.md)
 tested the lower wick and two selling-absorption proxies on 49 matched
 historical decisions. None cleared the cost and incremental gates. The CLV
 absorption proxy was directionally interesting before costs but not a validated
 factor. The small retrospective ML comparison found no case for preferring
-XGBoost over equal weights. Funding remains a control for this programme.
+XGBoost over equal weights. A separate [OI interaction pilot](docs/REBOUND_OI_PILOT.md)
+compares main effects against an interaction on common dated inputs. Funding
+remains a control for this programme.
 
 ## Earlier exploratory rounds
 
