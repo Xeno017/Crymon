@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Crymon · 单币研究台</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10161a;--surface:#172024;--line:#304047;--muted:#abbcbf;
+      --ink:#eef5ee;--lime:#d5f497;--price:#a9d7ff;--cost:#ffae97;--amber:#f7d596;
+      font-family:Inter,"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6}
+    main,header{max-width:1130px;margin:auto;padding-inline:clamp(18px,4vw,52px)}
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:24px}
+    .brand{font-size:1.12rem;font-weight:730;letter-spacing:.1em}.brand span{color:var(--lime)}
+    .badge,.pill{border:1px solid var(--line);color:var(--lime);border-radius:999px;padding:3px 10px;white-space:nowrap;font-size:.78rem}
+    .hero{border-bottom:1px solid var(--line);padding:28px 0 24px;}
+    .eyebrow{letter-spacing:.16em;text-transform:uppercase;color:var(--lime);font-size:.75rem;font-weight:670}
+    h1,h2,p{margin:0} h1{font-size:clamp(2.1rem,6vw,4.5rem);line-height:1.04;margin:9px 0 14px;letter-spacing:-.04em}
+    h2{font-size:1.22rem} .muted{color:var(--muted)} .small{font-size:.85rem}
+    .notice{display:flex;gap:16px;align-items:baseline;border-left:3px solid var(--amber);margin:22px 0;
+      background:#22251f;padding:11px 15px;color:#ecdfc7;font-size:.9rem}
+    .notice strong{flex-shrink:0}
+    .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+    .metric{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px 15px}
+    .metric strong{display:block;color:var(--lime);font-size:clamp(1.38rem,4vw,2rem);font-variant-numeric:tabular-nums}
+    .panel{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:18px;margin-bottom:18px}
+    .head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:13px}
+    .controls{display:flex;flex-wrap:wrap;gap:8px 12px}
+    label{display:flex;gap:4px;flex-direction:column;color:var(--muted);font-size:.78rem}
+    select,button{border:1px solid #526064;border-radius:7px;background:#10171b;color:var(--ink);
+      padding:7px 10px;min-height:38px;font:inherit;cursor:pointer}
+    select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+    button:disabled{opacity:.45;cursor:default}
+    .legend{display:flex;gap:16px;margin:10px 0;color:var(--muted);font-size:.82rem;flex-wrap:wrap}
+    .swatch{display:inline-block;width:11px;height:8px;border-radius:2px;margin-right:5px;background:var(--price)}
+    .swatch.cost{background:var(--cost)}
+    .series{display:grid;grid-template-columns: minmax(126px,1fr) minmax(90px,2fr) minmax(104px,1fr);
+      gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:.83rem}
+    .series b{display:block;font-size:.98rem}.series-numeric{text-align:right;font-variant-numeric:tabular-nums}
+    .track{height:11px;position:relative;background:#12191c;border-radius:3px;margin:3px 0}
+    .track:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#758285}
+    .bar{position:absolute;top:2px;height:7px;border-radius:3px;background:var(--price)} .bar.cost{background:var(--cost)}
+    .tablewrap{overflow-x:auto} table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.84rem}
+    th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+    th{font-weight:600;color:var(--muted)} .num{text-align:right} .good{color:var(--lime)} .bad{color:var(--cost)}
+    .pager{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:12px}
+    .pager div{display:flex;gap:8px}.pill{color:var(--muted);padding-inline:7px}
+    .pill.observed{color:var(--lime)} .pill.missing{color:var(--amber)} footer{padding-block:5px 30px;color:var(--muted);font-size:.81rem}
+    code{overflow-wrap:anywhere;font-size:.8rem} details summary{cursor:pointer;color:var(--ink)}
+    @media(max-width:650px){.head{align-items:start;flex-direction:column}.panel{padding:13px}
+      .series{grid-template-columns:minmax(90px,1fr) minmax(66px,1fr) minmax(72px,1fr);gap:7px}
+      .notice{display:block}.metrics{gap:7px}.metric{padding:10px}.series b{font-size:.86rem}}
+    @media(prefers-reduced-motion:no-preference){button:hover:not(:disabled),select:hover{border-color:var(--lime)}}
+  </style>
+</head>
+<body>
+<header><div class="brand">CRYMON<span> / </span>FACTOR LAB</div><span class="badge">只读 · 研究模式</span></header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <p class="eyebrow">Single-asset research</p><h1 id="title">单币反转研究台</h1>
+    <p id="hero-meta" class="muted"></p>
+  </section>
+  <aside class="notice"><strong>历史回放，不是实盘</strong><span>正值表示向突破的反方向移动。费用为假设，分钟开盘价不是成交；涨破后的回落不是可执行的现货空单。</span></aside>
+  <div class="metrics" aria-label="数据覆盖">
+    <div class="metric"><span class="muted small">回放事件</span><strong id="events-total">—</strong></div>
+    <div class="metric"><span class="muted small">可评估价格反应</span><strong id="observed-total">—</strong></div>
+    <div class="metric"><span class="muted small">待观察／数据缺失</span><strong id="other-total">—</strong></div>
+  </div>
+  <section class="panel" aria-labelledby="summary-title">
+    <div class="head">
+      <div><h2 id="summary-title">价格反应 vs. 成本后</h2><p class="muted small">按方向和形态分组的描述性均值。不是配对结果；缺失不记为零。</p></div>
+      <div class="controls">
+        <label>观察窗口<select id="horizon"></select></label>
+        <label>单边成本<select id="fee"></select></label>
+      </div>
+    </div>
+    <div class="legend"><span><i class="swatch"></i>原始价格反应</span><span><i class="swatch cost"></i>成本后假设值</span><span>单位：基点（bp）</span></div>
+    <div id="groups" aria-live="polite"></div>
+  </section>
+  <section class="panel" aria-labelledby="ledger-title">
+    <div class="head">
+      <div><h2 id="ledger-title">事件账本</h2><p class="muted small">时间为 UTC。表格随所选窗口和成本更新。</p></div>
+      <div class="controls">
+        <label>方向<select id="direction"><option value="">全部</option><option value="down">跌破</option><option value="up">涨破</option></select></label>
+        <label>类型<select id="arm"><option value="">全部</option><option value="calm">横盘后</option><option value="non_calm_control">非横盘对照</option></select></label>
+        <label>状态<select id="status"><option value="">全部</option><option value="observed_price_proxy">可评估</option><option value="waiting_for_clock">待观察</option><option value="incomplete_or_unreceived">数据缺失</option></select></label>
+      </div>
+    </div>
+    <div class="tablewrap" tabindex="0" aria-label="可横向滚动的事件表">
+      <table><thead><tr><th scope="col">确认时间</th><th scope="col">方向</th><th scope="col">类型</th><th scope="col">状态</th><th scope="col" class="num">原始 bp</th><th scope="col" class="num">成本后 bp</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <div class="pager"><p id="page-info" class="muted small" aria-live="polite"></p><div><button id="prev" type="button">上一页</button><button id="next" type="button">下一页</button></div></div>
+  </section>
+  <footer>
+    <details><summary>数据来源与限制</summary><p id="source-info"></p><p>输入 SHA-256：<code id="source-hash"></code></p></details>
+    <noscript>此离线面板需要浏览器启用 JavaScript，不会连接网络。</noscript>
+  </footer>
+</main>
+<script id="ledger-data" type="application/json">__CRYMON_LEDGER_PAYLOAD__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("ledger-data").textContent);
+const all = data.events.slice().sort((a,b) => Date.parse(b.detected_at)-Date.parse(a.detected_at));
+const $ = id => document.getElementById(id);
+const opts = data.outcome_ledger;
+const statusText = {
+  observed_price_proxy: "可评估", waiting_for_clock: "待观察", incomplete_or_unreceived: "数据缺失"
+};
+const directionText = {down: "跌破", up: "涨破"};
+const armText = {calm: "横盘后", non_calm_control: "非横盘对照"};
+const receiptText = {recorded: "使用记录的接收时间", modeled: "历史回放使用模拟接收时间", unspecified: "接收时间来源未标明"};
+const statusClass = {observed_price_proxy: "observed", incomplete_or_unreceived: "missing"};
+const date = stamp => stamp ? stamp.slice(0,16).replace("T"," ") : "—";
+const count = x => x.toLocaleString("zh-CN");
+const signed = x => x === null ? "—" : (x > 0 ? "+" : "") + x.toFixed(2);
+const mean = x => x.length ? x.reduce((a,b) => a+b,0)/x.length : null;
+const elem = (tag,text,className) => {const n=document.createElement(tag);if(text!==null)n.textContent=text;if(className)n.className=className;return n;};
+const option = (into,key,label) => { const o=elem("option",label);o.value=String(key);$(into).append(o); };
+const observed = all.filter(x=>x.outcome_status==="observed_price_proxy").length;
+$("hero-meta").textContent = data.symbol+" · 截至 "+date(data.as_of)+" UTC · "+receiptText[data.receipt_basis];
+$("events-total").textContent=count(all.length);
+$("observed-total").textContent=count(observed);
+$("other-total").textContent=count(all.length-observed);
+$("source-hash").textContent=data.input_sha256||"未提供";
+$("source-info").textContent=count(data.minute_rows_as_of)+" 分钟输入；"+
+  count(data.unusable_minute_rows)+" 条已收到但不可用。"+receiptText[data.receipt_basis]+"。";
+opts.hold_minutes.forEach(x=>option("horizon",x,x+" 分钟"));
+opts.one_way_cost_assumptions_bps.forEach(x=>option("fee",x,x+" bp"));
+$("horizon").value=String(opts.primary_hold_minutes);
+$("fee").value=String(Math.min(...opts.one_way_cost_assumptions_bps));
+let page=0;
+const pageSize=14;
+const result = event => event.horizons.find(h=>h.hold_minutes===Number($("horizon").value));
+const fee = () => $("fee").value;
+function groups(){
+  const rows=[];
+  for (const direction of ["down","up"]){
+    for (const arm of ["calm","non_calm_control"]){
+      const set=all.filter(e=>e.direction===direction&&e.arm===arm);
+      const horizons=set.map(result).filter(Boolean);
+      rows.push({direction,arm,available:horizons.length,total:set.length,
+        raw:mean(horizons.map(h=>h.signed_price_bps)),
+        net:mean(horizons.map(h=>h.net_proxy_by_one_way_bps[fee()]))});
+    }
+  }
+  const scale=Math.max(1,...rows.flatMap(r=>[Math.abs(r.raw||0),Math.abs(r.net||0)]));
+  $("groups").replaceChildren();
+  for(const r of rows){
+    const line=elem("div",null,"series");
+    line.dataset.direction=r.direction;line.dataset.arm=r.arm;
+    const l=elem("div");l.append(elem("b",directionText[r.direction]+" · "+armText[r.arm]),
+      elem("span",r.available+"/"+r.total+" 可评估","muted"));
+    const chart=elem("div");
+    for(const [val,cls] of [[r.raw,""],[r.net,"cost"]]){
+      const track=elem("div",null,"track");track.setAttribute("aria-hidden","true");
+      if(val!==null){
+        const bar=elem("span",null,("bar "+cls).trim());
+        const w=50*Math.abs(val)/scale;
+        bar.style.width=w+"%";bar.style.left=(val<0?50-w:50)+"%";
+        track.append(bar);
+      }
+      chart.append(track);
+    }
+    const values=elem("div",null,"series-numeric");
+    const gross=elem("div",signed(r.raw));gross.className="raw-value";
+    const net=elem("div",signed(r.net));net.className="net-value";
+    values.append(gross,net);line.append(l,chart,values);$("groups").append(line);
+  }
+}
+function events(){
+  const filtered=all.filter(e=>["direction","arm","status"].every(k=>!$(k).value||
+    e[k==="status"?"outcome_status":k]===$(k).value));
+  const last=Math.max(0,Math.ceil(filtered.length/pageSize)-1);
+  page=Math.min(last,Math.max(0,page));
+  const start=page*pageSize;
+  $("rows").replaceChildren();
+  for (const e of filtered.slice(start,start+pageSize)){
+    const f=result(e), tr=elem("tr");
+    tr.dataset.eventId=e.event_id;
+    tr.append(elem("td",date(e.detected_at)),elem("td",directionText[e.direction]),elem("td",armText[e.arm]));
+    const state=elem("td");state.append(elem("span",statusText[e.outcome_status],"pill "+(statusClass[e.outcome_status]||"")));
+    const p=f?f.signed_price_bps:null,n=f?f.net_proxy_by_one_way_bps[fee()]:null;
+    tr.append(state,elem("td",signed(p),"num"),elem("td",signed(n),"num "+(n===null?"":(n<0?"bad":"good"))));
+    $("rows").append(tr);
+  }
+  if(!filtered.length){
+    const empty=elem("td","没有符合条件的事件。","muted");empty.colSpan=6;
+    const tr=elem("tr");tr.append(empty);$("rows").append(tr);
+  }
+  $("page-info").textContent=filtered.length?((start+1)+"–"+Math.min(start+pageSize,filtered.length)+" / "+filtered.length+" 条"):"0 条";
+  $("prev").disabled=page===0;$("next").disabled=page>=last;
+}
+for(const k of ["horizon","fee"])$(k).addEventListener("change",()=>{groups();events();});
+for(const k of ["direction","arm","status"])$(k).addEventListener("change",()=>{page=0;events();});
+$("prev").addEventListener("click",()=>{page--;events();});
+$("next").addEventListener("click",()=>{page++;events();});
+groups();events();
+</script>
+</body>
+</html>

@@ -140,6 +140,14 @@ untouched. The original freeze is in `config/funding_holdout_2026.json`.
 
 ## Factor Lab and rebound research
 
+The [December 12 public research archive](docs/research/2026-12-12/README.md)
+is the index for single-coin research, the offline dashboard example,
+reproducibility archives, and earlier negative findings. It is research only.
+
+The [single-coin shock replay](docs/SINGLE_COIN_SHOCK.md) is an independent
+research path for sudden moves after a calm range. It makes no cross-sectional
+ranking and does not place orders.
+
 [Factor Lab V1](docs/FACTOR_LAB.md) catalogs 25 explicitly defined features and
 adds a same-time rank-correlation audit plus purged rolling comparison of
 equal weights, Ridge and XGBoost. The [2024 rebound pilot](docs/REBOUND_PILOT.md)

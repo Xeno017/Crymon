@@ -27,6 +27,15 @@ portfolio construction. It estimates per-timestamp Spearman scores on pairwise
 matched assets, then averages across valid timestamps and reports coverage.
 It is not a feature selection or causal inference result.
 
+## Single-coin event replay
+
+`shock-replay` reads an audited one-symbol 1-minute dataset and returns the
+calm-to-break time-series event ledger. It is deliberately separate from
+`correlations` and has no ranking or execution. `shock-outcomes` reports replayed price responses and
+hypothetical costs without changing those signals. `shock-dashboard` exports
+an offline, filterable view of the same ledger. See the
+[single-coin replay and outcome contract](SINGLE_COIN_SHOCK.md).
+
 ## Model A: tightly scoped rebound comparison
 
 ```bash
