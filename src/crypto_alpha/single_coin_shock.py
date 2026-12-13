@@ -82,6 +82,9 @@ def _replay_prepared(prepared: _Prepared) -> dict:
         "symbol": symbol, "as_of": prepared.as_of.isoformat(), "research_only": True,
         "minute_rows_as_of": len(candle), "unusable_minute_rows": prepared.unusable,
         "full_windows": 0, "late_windows": 0, "events": [],
+        "window_coverage": dict.fromkeys(("expected", "incomplete", "complete_but_late", "ready"), 0),
+        "decision_funnel": dict.fromkeys(("no_range_break", "unclassified_range",
+                                         "cooldown", "formed_down", "formed_up"), 0),
     }
     if candle.empty:
         return result
@@ -94,6 +97,16 @@ def _replay_prepared(prepared: _Prepared) -> dict:
     on_time = known_ms.lt(end_ms + 60_000)
     result["full_windows"] = int(known_ms.notna().sum())
     result["late_windows"] = int((known_ms.notna() & ~on_time).sum())
+    # Count only 125-minute opportunities entirely within the span delimited
+    # by the first and last visible rows, excluding partial edges.
+    in_span = ((b.index >= candle.index.min().ceil("5min") + 24 * FIVE)
+               & (b.index + FIVE <= candle.index.max() + MINUTE))
+    result["window_coverage"] = {
+        "expected": int(in_span.sum()),
+        "incomplete": int((in_span & known_ms.isna()).sum()),
+        "complete_but_late": int((in_span & known_ms.notna() & ~on_time).sum()),
+        "ready": int((in_span & on_time).sum()),
+    }
     hi = b.high.shift().rolling(24).max()
     lo = b.low.shift().rolling(24).min()
     width = hi / lo - 1
@@ -106,12 +119,17 @@ def _replay_prepared(prepared: _Prepared) -> dict:
     pulse = on_time & move.abs().ge(.005) & b.open.between(lo, hi) & beyond.ge(.001)
     calm = pulse & width.le(.008) & drift.le(.0025) & move.abs().ge(4 * rms)
     control = pulse & (width.ge(.012) | drift.ge(.004))
+    funnel = result["decision_funnel"]
+    funnel["no_range_break"] = int((in_span & on_time & ~pulse).sum())
+    funnel["unclassified_range"] = int((pulse & ~(calm | control)).sum())
     last: dict[str, pd.Timestamp] = {}
     for start in b.index[calm | control]:
         direction = "up" if sign.at[start] > 0 else "down"
         if direction in last and start - last[direction] < 70 * MINUTE:
+            funnel["cooldown"] += 1
             continue
         last[direction] = start
+        funnel[f"formed_{direction}"] += 1
         decision = pd.to_datetime(int(max(known_ms.at[start], end_ms.at[start])), unit="ms", utc=True)
         start_value = start.isoformat()
         result["events"].append({

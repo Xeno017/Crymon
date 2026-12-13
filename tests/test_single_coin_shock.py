@@ -112,3 +112,49 @@ def test_primary_cli_replays_and_hashes_input(tmp_path):
     assert report["input_sha256"] == hashlib.sha256(f.read_bytes()).hexdigest()
     assert report["scope"] == "single_coin" and report["research_only"]
     assert len(report["events"]) == 1
+
+
+def test_audit_distinguishes_missing_late_and_ready_without_declaring_a_signal():
+    a = minutes().iloc[:131].copy()
+    a.loc[124, "available_at"] += MINUTE
+    a.loc[124, "close"] = 100.
+    cutoff = a.available_at.iloc[-1]
+    both = replay(a, cutoff)
+    assert both["events"] == []
+    assert both["window_coverage"] == {
+        "expected": 2, "incomplete": 0, "complete_but_late": 1, "ready": 1,
+    }
+    a.loc[127, "available_at"] = cutoff + MINUTE
+    missing = replay(a, cutoff)
+    assert missing == replay(a.drop(127), cutoff)
+    assert missing["window_coverage"] == {
+        "expected": 2, "incomplete": 1, "complete_but_late": 1, "ready": 0,
+    }
+    assert replay(a.iloc[1:125], cutoff)["window_coverage"]["expected"] == 0
+
+
+def test_decision_funnel_partitions_ready_windows_before_long_only_filter():
+    a = minutes()
+    cutoff = a.available_at.iloc[124]
+    first = replay(a, cutoff)
+    assert first["decision_funnel"] == dict(no_range_break=0, unclassified_range=0,
+                                            cooldown=0, formed_down=1, formed_up=0)
+    a.loc[25, "high"] = 101.
+    in_between = replay(a, cutoff)
+    assert in_between["decision_funnel"]["unclassified_range"] == 1
+    assert not in_between["events"]
+    up = minutes(1)
+    assert replay(up, cutoff)["decision_funnel"]["formed_up"] == 1
+    for result in (first, in_between, replay(up, cutoff), replay(a, a.available_at.iloc[-1])):
+        assert sum(result["decision_funnel"].values()) == result["window_coverage"]["ready"]
+
+
+def test_same_direction_cooldown_is_counted_but_not_logged_as_a_decision():
+    a = minutes()
+    a.loc[124, ["low", "close"]] = 98.
+    a.loc[125:154, ["open", "high", "low", "close"]] = [100., 100.1, 99.9, 100.]
+    a.loc[154, ["low", "close"]] = 97.
+    report = replay(a, a.available_at.iloc[154])
+    assert report["decision_funnel"]["cooldown"] == 1
+    assert report["decision_funnel"]["formed_down"] == len(report["events"]) == 1
+    assert sum(report["decision_funnel"].values()) == report["window_coverage"]["ready"]

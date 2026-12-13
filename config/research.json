@@ -19,5 +19,9 @@
   "validation_end": "2024-12-31T23:00:00Z",
   "test_end": "2025-12-31T23:00:00Z",
   "test_status": "consumed_2026-12-02",
-  "next_untouched_test_start": "2026-01-01T00:00:00Z"
+  "project_exposure_as_of": "2026-12-12",
+  "historical_2026_status": "consumed_in_project_research",
+  "next_untouched_test_start": null,
+  "prospective_validation_status": "not_registered",
+  "qualified_prospective_decisions": 0
 }

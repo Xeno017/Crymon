@@ -93,7 +93,7 @@
     <div class="pager"><p id="page-info" class="muted small" aria-live="polite"></p><div><button id="prev" type="button">上一页</button><button id="next" type="button">下一页</button></div></div>
   </section>
   <footer>
-    <details><summary>数据来源与限制</summary><p id="source-info"></p><p>输入 SHA-256：<code id="source-hash"></code></p></details>
+    <details><summary>数据来源与限制</summary><p id="source-info"></p><p id="audit-info"></p><p>输入 SHA-256：<code id="source-hash"></code></p></details>
     <noscript>此离线面板需要浏览器启用 JavaScript，不会连接网络。</noscript>
   </footer>
 </main>
@@ -125,6 +125,14 @@ $("other-total").textContent=count(all.length-observed);
 $("source-hash").textContent=data.input_sha256||"未提供";
 $("source-info").textContent=count(data.minute_rows_as_of)+" 分钟输入；"+
   count(data.unusable_minute_rows)+" 条已收到但不可用。"+receiptText[data.receipt_basis]+"。";
+const audit = data.minute_audit;
+$("audit-info").textContent = audit
+  ? "审计与分钟文件一致（仅计截至所选时点的分钟）：可用 "+count(audit.usable_minutes)+
+    " / "+count(audit.visible_minutes)+"；缺失 "+count(audit.quality_counts.missing_minute||0)+
+    "；月/日档冲突 "+count(audit.quality_counts.cross_source_conflict||0)+
+    "；原始 K 线无效 "+count(audit.quality_counts.invalid_archive_bar||0)+
+    "。接收时间为模拟值。审计 SHA-256："+audit.audit_sha256
+  : "未附随档审计，未核验数据出处。";
 opts.hold_minutes.forEach(x=>option("horizon",x,x+" 分钟"));
 opts.one_way_cost_assumptions_bps.forEach(x=>option("fee",x,x+" bp"));
 $("horizon").value=String(opts.primary_hold_minutes);

@@ -20,6 +20,48 @@ reversion occurred, or that it is profitable.
   minute arriving at or after the one-minute post-close deadline cannot
   backfill a signal. Unknown or disputed bars interrupt the window.
 
+## Prepare an audited minute file
+
+`shock-prepare` reads local [Binance Spot public archives](https://github.com/binance/binance-public-data)
+and their ZIP `.CHECKSUM` sidecars. It does not download data or assume an
+archive's publishing time was the market receipt time. Put the archives and
+sidecars beneath the manifest folder and pin the intended SHA-256 for each.
+For example (replace the SHA placeholder with the actual reviewed value):
+
+```json
+{
+  "schema": "binance_spot_minutes_v1",
+  "symbol": "BTCUSDT",
+  "start": "2025-07-01",
+  "end_exclusive": "2025-08-01",
+  "archives": [
+    {"period": "2025-07", "file": "archives/BTCUSDT-1m-2025-07.zip", "sha256": "<sha256>"}
+  ]
+}
+```
+
+For daily data `period` is `YYYY-MM-DD`. You may include a daily archive
+and the corresponding monthly archive together. The tool checks the archive
+hash, single member, CRC, unique UTC minute grid, source timestamp unit,
+exact candle end, and finite positive trade activity. Conflicting overlapping
+records are quarantined; it does not choose whichever source is convenient.
+Exact non-overlapping daily or monthly source bars carry their own provenance.
+Missing or invalid price fields are null, not interpolated, copied, or set to zero.
+The complete minute clock provides an explicit `usable` flag, quarantine reason,
+and source filenames, along with a separate hash-pinned `audit.json`. The
+availability time on this export is modeled at candle close.
+
+```bash
+python src/factor_lab.py shock-prepare --manifest sources.json --output-dir audited-btc
+python src/factor_lab.py shock-dashboard --minutes audited-btc/minutes.parquet \
+  --as-of 2025-08-01T00:00:00Z --audit audited-btc/audit.json --output research.html
+```
+
+The preparer will not replace an existing output directory. A bad source can
+leave an incomplete output on a write failure; only a bundle with both files
+and the matching output SHA-256 is complete. It is a data-quality tool, not
+a profitability screen.
+
 ## Run
 
 ```bash
@@ -81,6 +123,48 @@ The output also records the input SHA-256 and whether receipt times were
 modeled, recorded, or unspecified. The command will not overwrite existing
 output. Only share a report if sharing its embedded event rows is intended.
 
+For a `shock-prepare` bundle, pass `--audit` with the accompanying JSON.
+The exporter checks the actual Parquet SHA-256, symbol, full minute clock,
+modeled close-time receipts, validity flags and quality totals before it
+writes HTML. Its audit panel counts only minutes visible at `--as-of` and
+does not embed report-wide counts or the archive inventory. The two displayed
+input fingerprints identify the files; they do not independently authenticate
+an archive or prove a historical receipt. Without a sidecar, the dashboard
+explicitly marks provenance as unchecked.
+
 Historical data conflicts still need reconciliation or quarantine before any
 result can be promoted. Prospective validation and execution evidence are
 separate requirements.
+
+## Long-only price-path baseline
+
+```bash
+python src/factor_lab.py shock-long-study --minutes audited-btc/minutes.parquet \
+  --as-of 2025-08-01T00:00:00Z
+```
+
+Only down-breaks qualify; calm events and ordinary shock controls stay
+distinct. No event means no position is modeled. An entry proxy is scheduled
+one minute after the shock closes and an exit proxy 30 minutes after entry.
+Formed event IDs stay in the ledger even if the entry, exit or intermediate
+price path is unavailable. A waiting or missing row has no imputed return.
+
+Report MFE and signed MAE from the held minute ranges and exit open, the
+first minute close at least 10 bps above entry, the first close back into
+or beyond the prior lower boundary, closes above entry, best close recovery
+toward that boundary, and a shock-low retest in a **later** minute after
+the first +10 bps close. A minute bar does not resolve within-minute crossing
+order. These are price diagnostics, not proven fills, capacity or independent
+sample validation. Existing cross-sectional experiments remain separate.
+
+
+For an offline readout with the same formed-decision denominator, including
+missing and pending paths, use the long-only view. Filter by decision status
+and group; switch assumed round-trip costs by changing the **one-way** input.
+The monitoring summary never drops pending or unavailable decisions from its
+count. No executable hedge or short is inferred.
+
+```bash
+python src/factor_lab.py shock-dashboard --study long-only --minutes audited-btc/minutes.parquet \
+  --as-of 2025-08-01T00:00:00Z --audit audited-btc/audit.json --output long-rebound.html
+```

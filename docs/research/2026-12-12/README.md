@@ -26,3 +26,19 @@ ZIP，保持目录结构解压到同一研究工作目录。归档是冻结的�
 # 从本目录运行，核验所下载的压缩包（如只下载部分，只核验对应行）。
 sha256sum -c archive-sha256.txt
 ```
+
+## 按实验检索和完整性核验
+
+从仓库根目录运行，不必先解压或执行研究脚本：
+
+```bash
+python src/research_registry.py list --query single_coin_shock
+python src/research_registry.py verify --query single_coin_shock
+python src/research_registry.py verify
+```
+
+`list` 返回任务、文件、所属 ZIP 和摘要；可用 `--task` 精确选择任务。
+`verify` 只需下载匹配的 ZIP，但会核验命中 ZIP 内的**全部**索引成员，分别报告
+匹配数和核验数。它会拒绝缺少、重复或未登记的成员，以及大小或摘要不一致的文件，
+不会写入解压内容。完整性通过不代表已重跑历史试验，也不认证收益或实时可成交性。
+`--snapshot` 可以指定其他采用相同索引格式的归档文件夹。

@@ -1,14 +1,61 @@
-# Crypto Cross-Sectional Alpha Research
+# Crymon — Cryptocurrency Quantitative Research & Market Microstructure Platform
 
 **Repository:** [Xeno017/Crymon](https://github.com/Xeno017/Crymon)  
-**Status:** research and paper-trading infrastructure; no validated profitable strategy or live order execution.
+**Status:** research and paper validation only; no validated profitable strategy or live order execution.
 
-A reproducible study of 50 Binance USDT assets: price/volume, order flow,
-perpetual funding and spot/perpetual basis. The project keeps failed hypotheses,
-models transaction costs and funding cash flows, and records when a holdout
-has been consumed.
+Crymon studies how crypto prices respond after a calm market breaks. Its
+primary research path is event-driven rebound and liquidity recovery. The
+platform retains earlier cross-sectional factor and machine-learning studies
+as benchmarks, with failed experiments, market-data provenance, and costs
+recorded alongside results.
 
-## Current evidence
+- [Research priorities and validation gates](docs/RESEARCH_ROADMAP.md)
+- [Single-coin event replay and audit workflow](docs/SINGLE_COIN_SHOCK.md)
+- [Local interactive workbench and ML Lab](docs/ML_WORKBENCH.md)
+- [Factor Lab and model benchmarks](docs/FACTOR_LAB.md)
+- [Verified research archive](docs/research/2026-12-12/README.md)
+
+## Start here: a single-coin experiment
+
+1. **See an event.** Download and open the [standalone BTC replay](docs/examples/crymon-btc-dashboard.html).
+   It shows a reused historical sample, not a live signal. For the long-only
+   path interface without historical data, generate the synthetic fixture:
+   `uv sync --locked --extra workbench`, then
+   `uv run --no-sync python scripts/make_dashboard_smoke.py --long-only crymon-demo.html`.
+2. **Train a comparable baseline.** Start the [local ML Workbench](docs/ML_WORKBENCH.md),
+   choose the synthetic example, and click **回放并训练**. The app compares
+   trailing positive frequency, Logistic and fixed shallow XGBoost on the
+   same held-out labels. You can replay and inspect costs without fitting.
+3. **Audit what was left out.** Open **Data Audit** for source and cutoff,
+   **Path & Cost** for complete and incomplete decisions, or search the
+   [archived evidence ledger](docs/research/2026-12-12/README.md). Missing
+   outcomes stay missing; none becomes a zero return or negative class.
+
+| Evidence | What it supports | What it doesn't |
+|---|---|---|
+| Synthetic fixture: 84 formed decisions, 39 shared held-out labels | The local replay, fit and evaluation code runs | A market result |
+| Reused BTC 2025 H2: 26 shared scored events, only 2 calm | Logistic and XGBoost did not beat trailing frequency on those shared cases | Stable probability estimates, new holdout or trading P&L |
+| Price and cost ledgers | Traceable 30-minute open-to-open price proxies and missingness | Executions, market impact or stable profitability |
+
+Current scope is **single-coin**, with separate up/down diagnostics; the
+long-only Workbench models only down-breaks. Earlier cross-sectional
+experiments below are archived, not active signals.
+
+## Local development
+
+Use Python 3.12 and uv 0.13.13 with the committed dependency lock:
+
+```bash
+uv sync --locked --extra dev
+uv run --no-sync pytest -q
+```
+
+See [ML Workbench](docs/ML_WORKBENCH.md) for the optional training environment.
+The Linux x86-64 profile uses XGBoost's CPU-only distribution (model imports
+are unchanged). A lock makes environments repeatable; it does not establish
+independent market validation.
+
+## Archived funding study and related audits
 
 **Data-integrity qualification:** a later audit found five unverified funding
 gaps on 2026-06-24 (AXS, ENJ, KAVA, ZIL, ZRX). Official API cross-checks timed
@@ -16,7 +63,7 @@ out. All 2026 figures below are now provisional archive replays, not verified
 complete cash-flow results. The default evaluator refuses to proceed until the
 gaps are resolved. Existing frozen snapshots are retained for auditability.
 
-The strongest current candidate is **seven-day funding-rate ranking**: long
+One earlier candidate was **seven-day funding-rate ranking**: long
 relatively low settled funding, short relatively high funding. It uses only
 funding already settled when the signal is formed.
 

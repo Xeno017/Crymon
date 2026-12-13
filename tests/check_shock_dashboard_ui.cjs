@@ -34,6 +34,17 @@ vm.runInNewContext(js[1], {document: {getElementById: by, createElement: t => ne
 assert.equal(by("events-total").textContent, data.events.length.toLocaleString("zh-CN"));
 assert.equal(by("horizon").value, String(data.outcome_ledger.primary_hold_minutes));
 assert.equal(by("source-hash").textContent, data.input_sha256);
+if (data.minute_audit) {
+  const audit = data.minute_audit;
+  const auditText = by("audit-info").textContent;
+  const count = n => n.toLocaleString("zh-CN");
+  assert.ok(auditText.includes("可用 "+count(audit.usable_minutes)+" / "+count(audit.visible_minutes)));
+  assert.ok(auditText.includes("月/日档冲突 "+count(audit.quality_counts.cross_source_conflict||0)));
+  assert.ok(auditText.includes(audit.audit_sha256));
+  assert.ok(auditText.includes("接收时间为模拟值"));
+} else if (by("audit-info")) {
+  assert.match(by("audit-info").textContent,/未附随档审计/);
+}
 assert.equal(by("rows").children.length, Math.min(data.events.length || 1,14));
 const value = (direction,arm,kind) => by("groups").children.find(
   x => x.dataset.direction === direction && x.dataset.arm === arm).children[2].children[kind].textContent;

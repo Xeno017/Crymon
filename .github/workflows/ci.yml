@@ -4,6 +4,12 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
+env:
+  UV_PYTHON_DOWNLOADS: never
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -11,8 +17,45 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-          cache: pip
-      - run: python -m pip install -e ".[dev]"
-      - run: pytest -q
-      - run: ruff check src tests
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.13"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: uv sync --locked --extra dev
+      - run: uv run --no-sync pytest -q
+      - run: uv run --no-sync ruff check src tests scripts
+      - name: Verify indexed research archive integrity
+        run: uv run --no-sync python src/research_registry.py verify
+      - name: Verify offline dashboard interactions
+        run: |
+          uv run --no-sync python scripts/make_dashboard_smoke.py "$RUNNER_TEMP/crymon-dashboard.html"
+          node tests/check_shock_dashboard_ui.cjs "$RUNNER_TEMP/crymon-dashboard.html"
+          node tests/check_shock_dashboard_ui.cjs docs/examples/crymon-btc-dashboard.html
+          uv run --no-sync python scripts/make_dashboard_smoke.py --long-only "$RUNNER_TEMP/crymon-long.html"
+          node tests/check_long_dashboard_ui.cjs "$RUNNER_TEMP/crymon-long.html"
+
+  research-ml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.13"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - run: uv sync --locked --extra workbench
+      - name: Verify replay without any model dependencies
+        run: uv run --no-sync python scripts/check_workbench_ml.py --replay-only
+      - run: uv sync --locked --extra research-ml --extra workbench
+      - name: Exercise actual model training and purged evaluation
+        run: uv run --no-sync python scripts/check_research_ml.py
+      - name: Train and score using the interactive workbench
+        run: uv run --no-sync python scripts/check_workbench_ml.py

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crymon · 纯多头反弹路径</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;background:#0d1421;color:#e8effb;font:15px system-ui,sans-serif}
+body{margin:0}
+main{width:min(1120px,100%);margin:auto;padding:clamp(16px,4vw,48px)}
+header{margin-bottom:22px}
+.brand{color:#7ae2cf;font-size:12px;letter-spacing:.14em;font-weight:800}
+h1{font-size:clamp(26px,4.6vw,44px);margin:7px 0}
+h2{font-size:19px;margin:0 0 12px}
+p{margin:8px 0;line-height:1.55}
+.muted{color:#abbdd5}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:18px 0}
+.metric,section,details{border:1px solid #2a405e;background:#152238;border-radius:12px;padding:14px}
+.metric strong{display:block;font-size:26px;color:#7ae2cf}
+.controls{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}
+select,button{margin:3px;background:#1d3450;color:#e8effb;border:1px solid #4c6688;border-radius:6px;padding:7px}
+button:disabled{opacity:.5}
+.scroll{overflow:auto}
+.scroll:focus-visible{outline:2px solid #7ae2cf}
+table{border-collapse:collapse;text-align:left;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px;white-space:nowrap;border-bottom:1px solid #2a405e}
+th{color:#b6c8e3}
+nav{margin:12px 0 0;display:flex;align-items:center;gap:10px}
+details{margin-top:12px}
+code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">CRYMON / EVENT RESEARCH</div><h1>纯多头反弹路径</h1>
+<p id="meta" class="muted"></p>
+<p>只看下破后的 30 分钟。横盘后下破与普通下破对照分开；没有事件不模拟持仓。</p></header>
+<div class="metrics">
+  <div class="metric"><strong id="formed"></strong>已形成决策</div>
+  <div class="metric"><strong id="observed"></strong>价格路径完整</div>
+  <div class="metric"><strong id="pending"></strong>等待观察</div>
+  <div class="metric"><strong id="unavailable"></strong>价格或路径缺失</div>
+</div>
+<section>
+<h2>事件明细</h2>
+<div class="controls">
+  <label>组别 <select id="arm"><option value="all">全部</option><option value="long_calm_break">横盘下破</option><option value="long_non_calm_control">普通下破对照</option></select></label>
+  <label>状态 <select id="status"><option value="all">全部</option><option value="observed_price_proxy">路径完整</option><option value="awaiting_entry_clock">等待入场观察</option><option value="awaiting_exit_clock">等待退出观察</option><option value="entry_proxy_unavailable">入场价不可用</option><option value="exit_proxy_unavailable">退出价不可用</option><option value="price_path_incomplete">中间路径缺失</option></select></label>
+  <label>假设单边成本 <select id="fee"><option value="10">10 bp</option><option value="30">30 bp</option></select></label>
+</div>
+<p class="muted">MFE / MAE 为持有期间的最大有利 / 不利变动。恢复是分钟收盘重回原区间下沿；再探底只看首次 +10 bp 收盘后的更晚分钟。空值不是零。表格可横向滚动。</p>
+<div class="scroll" tabindex="0" aria-label="事件表，可横向滚动"><table>
+<thead><tr><th>决策 UTC</th><th>组别</th><th>状态</th><th>净价格代理 bp</th><th>MFE bp</th><th>MAE bp</th><th>首个 +10 bp（分钟）</th><th>回原区间（分钟）</th><th>再探底</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<nav aria-label="分页"><button id="prev">上一页</button><span id="page-info" aria-live="polite"></span><button id="next">下一页</button></nav>
+</section>
+<details><summary>数据来源与限制</summary>
+<p id="audit-info"></p><p>输入 SHA-256：<code id="source-hash"></code></p>
+<p>没有成交、滑点或资金费证据；成本数字是假设，不证明可交易性。分时 OHLC 不能判断分钟内部路径顺序。</p>
+</details>
+</main>
+<script id="ledger-data" type="application/json">__CRYMON_LEDGER_PAYLOAD__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("ledger-data").textContent), rows = data.events;
+const arms = {long_calm_break:"横盘下破",long_non_calm_control:"普通下破对照"};
+const statuses = {observed_price_proxy:"路径完整",awaiting_entry_clock:"等待入场观察",
+  awaiting_exit_clock:"等待退出观察",entry_proxy_unavailable:"入场价不可用",
+  exit_proxy_unavailable:"退出价不可用",price_path_incomplete:"中间路径缺失"};
+const count = n => n.toLocaleString("zh-CN");
+const receipt = {modeled:"模拟接收时间", recorded:"记录的接收时间", unspecified:"接收时间未标明"};
+const utc = value => value.replace("T"," ").replace("+00:00","");
+const signed = x => x == null ? "—" : (x > 0 ? "+" : "") + x.toFixed(2);
+const display = x => x == null ? "—" : String(x);
+const observed = rows.filter(x => x.status === "observed_price_proxy").length;
+const pending = rows.filter(x => x.status.startsWith("awaiting_")).length;
+$("meta").textContent = data.symbol+" · 截至 "+utc(data.as_of)+" UTC · "+receipt[data.receipt_basis];
+$("formed").textContent = count(rows.length);
+$("observed").textContent = count(observed);
+$("pending").textContent = count(pending);
+$("unavailable").textContent = count(rows.length-observed-pending);
+$("source-hash").textContent = data.input_sha256 || "未提供";
+const audit = data.minute_audit;
+$("audit-info").textContent = audit ? "随档审计已核对，截止时点可用 "+count(audit.usable_minutes)+
+  " / "+count(audit.visible_minutes)+" 分钟；接收时间为模拟值。审计 SHA-256："+audit.audit_sha256
+  : "未附随档审计，未核验数据出处。";
+
+const point = text => {const n = document.createElement("td");n.textContent=text;return n;};
+let page=0;
+const pageSize=20;
+function render() {
+  const arm=$("arm").value, status=$("status").value, fee=$("fee").value;
+  const chosen=rows.filter(x => (arm==="all" || x.research_arm===arm) && (status==="all" || x.status===status));
+  const start=page*pageSize, end=Math.min(start+pageSize,chosen.length);
+  const shown=chosen.slice(start,end).map(x => {
+    const item=document.createElement("tr"), path=x.price_path;
+    item.dataset.eventId=x.event_id;
+    const retest=path?.retest_shock_low_after_10bp_close;
+    item.append(...[utc(x.detected_at),arms[x.research_arm],statuses[x.status],
+      signed(path?.net_proxy_by_one_way_bps[fee]),signed(path?.mfe_bps),signed(path?.mae_bps_signed),
+      display(path?.first_10bp_close_minutes),display(path?.first_prior_range_close_minutes),
+      retest == null ? "—" : retest ? "是" : "否"].map(point));
+    return item;
+  });
+  if (!shown.length) {
+    const item=document.createElement("tr"), message=point("没有符合条件的事件");
+    message.colSpan=9;
+    item.append(message);
+    shown.push(item);
+  }
+  $("rows").replaceChildren(...shown);
+  $("page-info").textContent=chosen.length ? (start+1)+"–"+end+" / "+count(chosen.length)+" 条" : "0 条";
+  $("prev").disabled=page===0;
+  $("next").disabled=end>=chosen.length;
+}
+$("arm").value="all"; $("status").value="all"; $("fee").value="10";
+for (const id of ["arm","status"]) $(id).addEventListener("change",() => {page=0;render();});
+$("fee").addEventListener("change",render);
+$("prev").addEventListener("click",() => {if (!$("prev").disabled) {page--;render();}});
+$("next").addEventListener("click",() => {if (!$("next").disabled) {page++;render();}});
+render();
+</script>
+</body>
+</html>
