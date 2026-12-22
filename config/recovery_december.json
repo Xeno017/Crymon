@@ -1,0 +1,8 @@
+{
+  "study": "2026-12-01 to 2026-12-18 UTC reception-assumed temporal check. No earlier use of these daily rows in this study. Historical replay only.",
+  "training": "Only ordinary down-breaks from discovery ten, formed since Jan 2023 and fully matured before 2026-01-01 UTC, complete case in forecast_v1. Freeze baseline and baseline+range ratio. Re-use exact 2026 slopes. No fitting or calibration on December.",
+  "cohort": "All 30 fixed + twenty from 2026 rotation. Never replace missing names.",
+  "primary": "Delta Brier (baseline minus plus-range) of a >=1% same-instrument adverse move from +6m open in following 30 minutes including exit open. One pooled estimate. Show 18 leave-one-day-out, dispersion, capital-free risk sorting and reliability. No claim of independent 18-day statistical significance.",
+  "clock": "First 195 minutes warm-up. Same UTC 5m conditions and 70m cooldown, observed finite quotes and trade counts. Keep missing paths and mark gaps. No requirement of funding to evaluate adverse excursion. No December P&L. No calendar lookahead.",
+  "secondary": "AUC, rate of adverse move above and below fixed training 75th percentile, per-group, 5/20 bp discount counts. No parameter changes."
+}

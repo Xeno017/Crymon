@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crymon · 净收益实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;background:#101922;color:#f4f4ef;font:16px/1.6 system-ui;padding:4vw 3vw;font-variant-numeric:tabular-nums}
+header,section,.cards{display:flex;flex-wrap:wrap;gap:18px;align-items:center}header{justify-content:space-between;color:#80e7cd;letter-spacing:2px}a{color:#80e7cd}h1{font-size:clamp(25px,4vw,44px);margin-bottom:4px}p,small,label,footer{color:#b6c5d2}select,button{padding:9px;border-radius:5px;background:#172735;color:white;border:1px solid #486273;font:inherit}label{display:grid;gap:4px}input{accent-color:#71e2c2;max-width:132px}section{margin:26px 0}article,figure{background:#172531;padding:18px;border-radius:10px;margin:0}article{flex:1;min-width:143px}b{font-size:27px;display:block;color:#80e7cd}figure{margin:18px 0}svg{width:100%;display:block}text{font:15px system-ui;fill:#b6c5d2}strong{color:#ffbe84}footer{border-top:1px solid #456;padding-top:18px}#cash{line-height:2}button{cursor:pointer}
+</style>
+<header>CRYMON / 研究札记 02 <a href="NET_ALPHA_RESEARCH.md">研究说明 ↗</a></header>
+<h1>交易成本能吃掉多少收益？</h1>
+<p>USDT 永续合约 · 分钟成交模拟 · 固定本金 10,000 USDT · 每年独立建仓 · 截至 2026 年 11 月</p>
+<section>
+<label>信号<select id="factor"><option value="persistent">14 日持续买压</option><option value="spread">分散买压</option><option value="trend28">28 日趋势（有方向风险）</option><option value="mix75">分散买压 75% + 趋势 25%</option><option value="flow_liquid">高流动性买压</option><option value="nonlottery">买压减上行集中度</option><option value="equal_mix">等权组合（事后）</option></select></label>
+<label>时间<select id="year"><option value="0">全部 23 个月</option><option value="1">2025 年</option><option value="2">2026 年 1–11 月</option></select></label>
+<label><span id="fl"></span><input aria-label="单边手续费" type="range" min="0" max="25" value="5" id="fee"></label>
+<label><span id="sl"></span><input aria-label="额外滑点" type="range" min="0" max="100" value="0" id="slip"></label>
+<label>资金费<select id="fund"><option value="1">历史结算</option><option value="0">全部忽略</option></select></label>
+<button onclick="location.reload()">重置</button></section>
+<div class="cards"><article>累计净损益<b id="ret"></b></article><article>最大日终回撤<b id="dd"></b></article><article>最差 90 天<b id="low"></b></article><article>盈利月份<b id="wins"></b></article></div>
+<figure><span style="color:#80e7cd">━ 累计净损益</span>　<strong>━ 滚动 90 日损益</strong>
+<svg viewBox="0 0 920 335" role="img" aria-label="每日累计和滚动损益折线图"></svg>
+<div id="cash"></div></figure>
+<figure id="concentration"><a href="DIVERSIFICATION.md">单币集中度研究 ↗</a>
+<h3>扣除五大盈利币后还剩多少？</h3><b id="ex5"></b>
+<p id="names" style="overflow-wrap:anywhere"></p>
+<small>按当前区间及成本重算各币净损益。占比的分母为所有盈利币的净盈利之和。事后扣除贡献，未重做选币。</small></figure>
+<footer>每项占初始本金的比例。额外滑点叠加在原有单边 5 bp 及冲击之上，1 bp 为 0.01%。仅重算成本，不重新撮合。资金费关闭后仍保留缺失预留。<br>
+<strong>研究限制</strong>　近期年份反复用于比较。持续买压在更长的连续小时回测中，最差滚动一年亏损 10.77%。历史结果无法证明未来收益。 <a href="results/net_alpha/unified.csv">下载情景汇总</a></footer>
+<script>
+const data=__LEDGER__, assets=__ASSETS__, el=id=>document.getElementById(id), pct=v=>(100*v).toFixed(2)+'%';
+function draw(){
+ const y=+el('year').value,f=+el('fee').value,s=+el('slip').value,k=+el('fund').value;
+ el('fl').textContent='手续费 '+f+' bp';el('sl').textContent='额外滑点 '+s+' bp';
+ const start=y===2?365:0, rows=data[el('factor').value].slice(start,y===1?365:699);
+ const sum=i=>rows.reduce((a,r)=>a+r[i],0),cum=[0],roll=[],months={};
+ const date=i=>new Date(Date.UTC(2025,0,start+i)).toISOString().slice(0,7);
+ const ledger=assets[el('factor').value];
+ el('concentration').hidden=!ledger;
+ if(ledger){
+   const bySymbol=new Map();
+   for(const [yr,symbol,n,t,p] of ledger){
+     if(y && yr!==2024+y)continue;
+     bySymbol.set(symbol,(bySymbol.get(symbol)||0)+n+(1-k)*p+(5-f-s)*t/1e4);
+   }
+   const ranked=[...bySymbol].sort((a,b)=>b[1]-a[1]), best=ranked.slice(0,5);
+   const total=a=>a.reduce((v,item)=>v+item[1],0);
+   const profits=total(ranked.filter(a=>a[1]>0));
+   el('ex5').textContent=pct(total(ranked)-total(best));
+   el('names').textContent='前五占盈利 '+(profits?pct(total(best)/profits):'—')+'　'+best.map(([sym,v])=>sym+' '+pct(v)).join('　');
+ }
+ let high=0,dd=0;
+ rows.forEach(([n,t,p],i)=>{
+ const r=n+(1-k)*p+(5-f-s)*t/1e4;
+ months[date(i)]=(months[date(i)]||0)+r;
+ const z=cum[i]+r;cum.push(z);high=Math.max(high,z);dd=Math.min(dd,z-high);
+ if(i>=89)roll.push(z-cum[i-89]);
+ });
+ for(const [id,v] of Object.entries({ret:cum.at(-1),dd,low:Math.min(...roll)})){
+ el(id).textContent=pct(v);el(id).style.color=v<0?'#ffbe84':'#80e7cd'}
+ el('wins').textContent=Object.values(months).filter(v=>v>0).length+' / '+Object.keys(months).length;
+ const max=Math.max(...cum,...roll)+.01,min=Math.min(...cum,...roll)-.01;
+ const X=i=>76+820*i/rows.length,Y=z=>282-256*(z-min)/(max-min);
+ let svg='';
+ for(let i=0;i<=4;i++){let z=min+(max-min)*i/4;
+ svg+='<path stroke="#365063" d="M76 '+Y(z)+'h820"/><text x="4" y="'+(Y(z)+5)+'">'+(z*100).toFixed(1)+'%</text>';
+ svg+='<text x="'+X(rows.length*i/4)+'" y="315" text-anchor="middle">'+date(Math.floor((rows.length-1)*i/4))+'</text>'}
+ svg+='<path stroke="#9bacb9" stroke-dasharray="4 5" d="M76 '+Y(0)+'h820"/>';
+ const line=(a,o,c)=>'<polyline stroke="'+c+'" stroke-width="2" fill="none" points="'+a.map((z,i)=>X(i+o)+','+Y(z)).join(' ')+'"/>';
+ document.querySelector('svg').innerHTML=svg+line(roll,90,'#ffbe84')+line(cum,0,'#80e7cd');
+ el('cash').textContent=['价格 '+pct(sum(3)),'资金费 '+pct(-k*sum(2)),'手续费 '+pct(-f*sum(1)/1e4),'滑点及冲击 '+pct(-sum(5)-s*sum(1)/1e4),'成交偏移 '+pct(-sum(7)),'预留 '+pct(-sum(6))].join('　');
+}
+document.querySelectorAll('input,select').forEach(e=>e.oninput=draw);draw();
+</script></html>

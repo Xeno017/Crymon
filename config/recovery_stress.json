@@ -1,0 +1,7 @@
+{
+  "question": "Is the recovery range ratio informative beyond a simpler raw high-low range available at the same time?",
+  "type": "Post-screen challenger, not model selection for deployment.",
+  "training": "Exactly same ordinary-events training rows as frozen risk model, 10 assets 2023-25. Same standardization, regularization and target. Baseline, raw recovery log range alone, baseline+raw, baseline+ratio, baseline+both.",
+  "evaluation": "Report 2026 Jan-Nov fixed 30 and rotating set, December 1-18, plus separate historical backcast of Jan-Dec 2022 on the first ten perpetual contracts. Backcast is a regime stress, never a chronological forecast. Any missing paths stay missing. No 2022 fit or tuning. Monthly score deltas vs baseline and best simple comparator.",
+  "decision": "Retain original locked model for comparison. If raw does at least as well, describe a volatility effect and do not claim a unique effect for normalization."
+}

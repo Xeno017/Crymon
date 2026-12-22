@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "sample": "verified local Binance USD-M 1h archive cache",
+  "period": "2023-02 through 2024-12 only; 2025+ excluded",
+  "assets": 50,
+  "bars": 875191,
+  "universe": "top 15 by trailing 7-day mean quote turnover at each daily UTC decision",
+  "decision_time": "completed UTC00 close; open at UTC01; exit open at UTC25",
+  "candidate_factors": [
+    "lower_wick_rejection_24h",
+    "drawdown_from_7d_high",
+    "attention_weighted_momentum_24h",
+    "taker_confirmed_momentum_24h",
+    "failed_breakdown_24h",
+    "selling_absorption",
+    "short_long_volatility_ratio_24h_7d"
+  ],
+  "mechanisms": {
+    "lower_wick_rejection_24h": "mean hourly lower-wick share; potential rejection/absorption",
+    "drawdown_from_7d_high": "distance below trailing 7-day high; short-horizon recovery hypothesis",
+    "attention_weighted_momentum_24h": "24h log return multiplied by recent-vs-prior 7d log-turnover surprise",
+    "taker_confirmed_momentum_24h": "24h log return multiplied by 24h aggressive-buy imbalance",
+    "failed_breakdown_24h": "current low breaks prior rolling 24h low but bar closes back above it",
+    "selling_absorption": "excess aggressive selling times lower wick times positive log-turnover surprise",
+    "short_long_volatility_ratio_24h_7d": "24h realized volatility divided by trailing 7d realized volatility; larger values mean volatility expansion, magnitude forecast only"
+  },
+  "portfolio": "daily cross-sectional centered rank; 25% adjustment; gross <=1; 10/30bps one-way costs; terminal liquidation; no funding/borrow/impact",
+  "inference": "7-day Newey-West t and 14-calendar-day circular bootstrap; approximate BH adjustment across candidates in reused validation, not across prior studies",
+  "limitations": "fixed surviving asset histories; daily overlapping inputs; repeatedly inspected development/validation; no independent holdout; results are exploratory, not approved alpha",
+  "panel_row_fingerprint": "ce151bc85109442b1787a794df84a722d2a3e89527c0f6fe14ad29abb41f8854"
+}

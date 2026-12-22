@@ -1,0 +1,10 @@
+{
+  "id": "historical_usdt_rotation_v1",
+  "universe": "January cohort fixed for each year. Exclude all original 50. Previous December >=720 positive turnover hours, top 20 prior December aggregate quote USDT, alphabetical ties. No replacement for missing or delisted names. Observe January from first full lookback. Exclude the first 70 additional minutes for cooldown warmup. Do not roll incomplete end-year labels over into future data.",
+  "years": [2024,2025,2026],
+  "end": "2026-11",
+  "mechanism": "Stress test the 20 log bp close discount at +5. Ordinary single-name five-minute down breaks only, +6 open for 30 min. >0 absolute net after 10 bp each side in all years and positive pooled 14 day calendar lower bound. Robustness 30bp, +11 min, worst leave-one-asset-out, omit best three UTC days and unresolved exits. Reused hourly history, overlapping dates, different names. Do not select by current listing.",
+  "timing": "Known-at time assumed bar close, +1 min execution buffer. Funding settlements [entry,exit) floored to minute with mark open proxy. Incomplete month schedule => incomplete funding labels.",
+  "decomposition": "Separate entry-to-exit mark return and residual; inspect actual entry discount vs +5 signal; slower fill open +11. Additional fixed descriptive groups: discount vs 2h median >=20bp, and lower than mark but not unusually low. Depth diagnostics separate.",
+  "limits": "Market trading permission is not verified. Monthly archive existence only. Use last trade OHLC for prices. Record missing raw months and formed rows. 10 and 30bp include assumed slippage but do not prove fills."
+}

@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "period": "2024",
+  "archive_files_rehashed": 3599,
+  "symbols_screened": 384,
+  "symbols_with_seven_active_days": 366,
+  "daily_quote_threshold_usdt": 100000,
+  "over_100x": 0,
+  "over_10x": 8,
+  "definition": "maximum later daily close / earlier daily close, both after seven consecutive days with at least $100k futures quote volume; hindsight descriptive label",
+  "limitations": "futures listing can postdate launch and miss early 100x moves; contract names are not unique underlying assets; no manipulation inference, funding, costs or delisting exit"
+}

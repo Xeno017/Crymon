@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "type": "exploratory post-screen diagnostics on retrospectively selected 2024-2026 events",
+  "patterns": [
+    "sweep below prior24h low and close back above it",
+    "shock-hour close in upper half of its high-low range",
+    "prior30d close at least 2x its trailing30d low",
+    "coin prior24h return exceeds BTC prior24h return",
+    "BTC prior24h return is positive"
+  ],
+  "outcome": "unchanged next-open-to-24h-later-open event return and matched-control excess",
+  "inference": "14-day calendar-block bootstrap by year/cohort/pattern; condition groups can be small",
+  "minimum_events_for_interval": 20,
+  "warning": "Thresholds are exploratory diagnostics on already-inspected history; no multiple-test correction, funding, fees, liquidation labels or prospective validation. Do not promote a positive cell into a proven factor."
+}

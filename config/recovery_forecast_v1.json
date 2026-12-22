@@ -1,0 +1,15 @@
+{
+  "protocol": "Locked before reading corrected hourly and minute outcome summaries. Historical diagnostic only.",
+  "folds": [2025,2026],
+  "features": {
+    "constant": "prior-sample event frequency",
+    "baseline": "shock loss, prior volatility, break depth, shock turnover multiple, shock range, prior turnover and two UTC hour terms",
+    "tags": "baseline plus five prespecified binary conditions",
+    "recovery": "baseline plus continuous recovery log range relative to shock, recovery return, sell share and volume impulse",
+    "ablation": "baseline plus recovery range only"
+  },
+  "labels": ["tail", "hit"],
+  "groups": "Separate calm and ordinary. Add fixed 50 hourly breakdown replication. Complete feature comparison on shared labels. Exclude labels crossing year. No pooling market returns into portfolio PnL.",
+  "decision": "Fixed ridge logistic penalty 10 on standardized slopes. No threshold tuning. Report paired Brier improvement vs baseline and trailing frequency, AUC, calibration. Test 14-day calendar blocks. Require both years positive Brier improvements vs baseline and vs frequency and Bonferroni across 3 model contrasts x 2 outcomes x 5 groups. Separate risk usefulness and direction.",
+  "action": "Secondary analysis of adverse risk filter: remove top quartile using TRAIN-only forecast cutoff. Report retention, downside, mean bps and break-even cost. No deployment."
+}

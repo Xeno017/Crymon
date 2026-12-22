@@ -1,0 +1,6 @@
+{
+  "selected_after": "recovery_peers.csv. Descriptive mechanisms on consumed years, no new discovery p-values.",
+  "target": "Is short-term reversal specific to common down shocks? Pair by UTC decision. Use same 24h relative ranking on eligible contemporaneous contracts which did not meet the raw shock rule. Same activity gates, history and observable confirmation. No cooldown needed for controls.",
+  "estimand": "Mean clock IC, all rows with known returns. Compare 24h raw reversal with RMS-normalized reversal, and partial rank correlation after prior log turnover, RMS, shock size and recovery return. Ranks prior to shock. Test excluding low liquidity using prior turnover >=10m; check signs within calendar quarters. No cash-flow from the unshocked side.",
+  "cost": "Peer basket only. Equal gross 1 per decision. Top fifth long, bottom fifth short. Check hourly USDT volume and fee sensitivity, time-block inference. Verified archived funding rates applied to open notional at hour of settlement as mark proxy, compare [entry,exit) to (entry,exit]. No account or liquidation mechanics."
+}

@@ -1,0 +1,40 @@
+{
+  "BTC": {
+    "primary": {
+      "url": "https://api.github.com/repos/randypng/deribit-history/git/blobs/b458389db897eed6d577526f194955fb8ff87e51",
+      "sha256": "b88afecbd10323e8dab91b37593320fc314e4112f6adfee86833b0d3639ce3af",
+      "start": "2021-03-24 00:00:00+00:00",
+      "end": "2026-11-29 18:00:00+00:00",
+      "hours": 49842
+    },
+    "check": {
+      "url": "https://api.github.com/repos/arthurchagas1/Latent-Regime-Bias-Auditing-for-Volatility-Forecasting/git/blobs/d335ebe19db1923386fcae6b5134dc5b47c17c77",
+      "sha256": "203364efe18bbe74dc6a0a128e12a48b0ceff48e531484a1f5437c874f22962c",
+      "start": "2021-03-24 00:00:00+00:00",
+      "end": "2026-03-07 16:00:00+00:00",
+      "hours": 43433
+    },
+    "common": 43433,
+    "agree": 43432,
+    "max_diff": 0.13000000000000256
+  },
+  "ETH": {
+    "primary": {
+      "url": "https://api.github.com/repos/randypng/deribit-history/git/blobs/7047d7a4ef888d6ea090bc89c0d3128c024349d4",
+      "sha256": "5eb5d5bd782fe7a90b0f7e9030c01bf0c68a88a00333eb3cfd2ce1ea8db32d27",
+      "start": "2021-03-24 00:00:00+00:00",
+      "end": "2026-11-29 18:00:00+00:00",
+      "hours": 49842
+    },
+    "check": {
+      "url": "https://api.github.com/repos/arthurchagas1/Latent-Regime-Bias-Auditing-for-Volatility-Forecasting/git/blobs/be5f3ec33409642e54119437590a3c01c1fb8a82",
+      "sha256": "b99bdb935bea1761942a5948c82c73ea331ad703d6738fc2565b0294ac22ac15",
+      "start": "2021-03-24 00:00:00+00:00",
+      "end": "2026-03-07 16:00:00+00:00",
+      "hours": 43433
+    },
+    "common": 43433,
+    "agree": 43432,
+    "max_diff": 0.03999999999999204
+  }
+}

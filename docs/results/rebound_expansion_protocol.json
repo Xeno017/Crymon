@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "source": "verified Binance 1h USD-M futures klines",
+  "period": "2024-01 through 2026-11",
+  "fixed_symbols": 50,
+  "outside_case_symbols": 26,
+  "outside_archives_rehashed": 810,
+  "event": "unchanged prior24h trend, prior168h hourly sigma, adverse 2.5sigma hour, >=2x prior24h median quote volume, 24h per-symbol cooldown; next-open to 24h-later open",
+  "control": "same coin/month/trend direction, strong prior trend and >=2x volume, no adverse shock, >24h from any shock; five nearest on prior volatility, trend magnitude and BTC prior24h return",
+  "inference": "14-calendar-day block bootstrap 2000 draws per year/cohort/direction",
+  "warning": "All years and outside26 cases are reused or retrospectively selected; no untouched holdout, liquidation labels, funding, fees or executable fills. BTC-adjusted result assumes unit beta."
+}

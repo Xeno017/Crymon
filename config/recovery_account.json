@@ -1,0 +1,10 @@
+{
+  "id": "common_shock_capital_v1",
+  "purpose": "Descriptive accounting sensitivity on previously inspected results. Never drop an entire decision because of a later missing path.",
+  "capital": 10000,
+  "sleeves": 24,
+  "prior_hour_fraction": 0.01,
+  "rule": "Allocate one fixed tranche each hourly clock. Equal dollar long and short legs. Shrink the entire tranche so each order is at most 1% of its own mean hourly turnover during the 24h BEFORE the shock. No substitutions or redistribution. Fees on both legs, funding by observed hourly settlement-window method, proceeds booked on exit UTC day. Same-name cooldown. No compounding or margin model.",
+  "unknown_leg_net": [0, -0.1, -1.0],
+  "diagnostic": "Unknown PnL tagged and valued directly at 0%, -10% or -100% of that leg all-in. Neither bounds nor fills. Exit-day drawdown understates intraday risk. Count stacked commitments as reserved even if hypothetical entry unavailable."
+}

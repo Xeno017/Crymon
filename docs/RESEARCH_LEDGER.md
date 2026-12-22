@@ -25,6 +25,9 @@ record both supporting and contradicting evidence, not to promise alpha.
 | Equal-base spot/perp hedge | Validation +0.91% at 10bps | Low absolute carry; fails 30bps |
 | Hedge no-trade band | No compelling turnover reduction | Retain failed comparison, including same-gross control |
 | Frozen 2026 funding test | +16.29%, Sharpe 1.31, MDD -13.85% at 10bps | Positive but full acceptance FAILED |
+| 2024–2026 rebound expansion | Original50 uptrend-dip matched excess +0.92pp (2024), -0.74pp (2025), -0.11pp (2026) | Simple price-only rebound rule rejected as stable factor; all block intervals cross zero |
+| 26 speculative futures cases | 598 verified 2025–2026 daily and hourly archives; no 100x after futures activity gate | Descriptive cases only; pre-listing DEX phase and manipulation labels absent |
+| Rebound shape and market-state splits | 2024 sweep/reclaim and high-close cells positive, 2026 cells negative or uncertain | Do not promote post-screen subgroup to strategy |
 
 ## Frozen test
 
@@ -276,3 +279,21 @@ No historical actual liquidation data were joined: the official live stream
 samples one largest order per symbol per second, while complete historical
 archives were not verified. The finding is a price-only lead, not a
 liquidation-confirmed or investable factor. See SHAKEOUT_LIQUIDATION_STUDY.md.
+# Multi-strategy architecture update
+
+Five candidate families now share an explicit feature-availability contract,
+forward calendar folds with label purge, and an allocator requiring independent
+approval and point-in-time eligibility. This is an infrastructure milestone,
+not evidence of new alpha. See [framework](MULTI_STRATEGY_FRAMEWORK.md).
+
+## New mechanism-led factor screen
+
+Four directional candidates (lower-wick rejection, drawdown from 7-day high,
+attention-weighted momentum and taker-confirmed momentum) failed the reused
+validation IC/cost checks. A 24h/7d realized-volatility ratio predicted the
+magnitude, not sign, of next-day returns in both old splits (validation rank
+IC +0.0627, 14-day interval +0.0266 to +0.1025; BH q≈0.0025 across this finite
+five-candidate screen). Keep it as an exploratory risk-budget feature only;
+history is reused and it has no portfolio overlay test. See
+[full factor-family study](NEW_FACTOR_FAMILIES.md).
+

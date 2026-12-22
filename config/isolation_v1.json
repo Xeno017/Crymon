@@ -1,0 +1,10 @@
+{
+  "id": "hourly_isolation_v1",
+  "motivation": "Post-hoc follow-up to divergent event- and day-weighted returns. Reused history. No untouched period.",
+  "trigger": "Non-calm down break per recovery_v1, selected on information through decision. No cross-sectional rank.",
+  "isolation": "One formed shock in the entire audited name set at this clock and none in the preceding 2 hourly clocks. Keep peers with missing outcomes in counts. Baseline every other such down break. No whole-day counts.",
+  "controls": ["other_break_nonisolated", "calm_isolated", "shock_only_isolated"],
+  "horizon": "24h, standard and delayed entry. Costs 10/30 bp per side. Primary mean event net after 30. Check median, capped tails, best days removed, symbol concentration, shadow loss for missing outcomes.",
+  "robustness": "Joint calendar-day bootstrap across symbols; compare by year and leave-one-asset-out. Assess dynamic universe bias and funding. If promising audit single-slot exposure, funding, minutes and liquidity for selected coins.",
+  "qualification": "All archive names, may include non-crypto underlyings, no live admission. Compare fixed 50. Do not claim unobserved fills or early listings."
+}

@@ -1,0 +1,18 @@
+{
+  "stage": "Development-only follow-up to relative flow from 2023-24. Historical validation years not consulted for these candidates. Commission, cash flow, liquidity gates, reserves unchanged.",
+  "features": "Use net taker buy dollar share. Persistence is the equal-weight mean of the previous 14 daily net buy fractions. Change is recent three days relative to preceding 11 days. Every input available by 00 UTC. Annual cohorts and limits from net_alpha_v1.",
+  "candidates": {
+    "persistent": "14 daily imbalances, equal-weight not dollar-weight, less influenced by isolated pumps",
+    "fresh": "Rank of recent acceleration in aggressive buying",
+    "pressure_reversal": "Current buying vs recent risk-normalized price weakness, contrarian relative to own volatility",
+    "stable_flow": "Past week order flow neutralized in each cross section against 7d price return, beta, turnover, volatility and prior-month momentum",
+    "nonlottery": "Mean flow rank penalized for concentration in positive jumps",
+    "flow_liquid": "7d net taker share after removing the bottom third by available median turnover",
+    "capped": "Remove long or short candidates with high adverse prior settlement expenses, never rank on funding",
+    "residual_cost": "Neutralized flow with adverse funding veto",
+    "rebound_cost": "Pressure reversal with adverse funding veto"
+  },
+  "veto": "Cumulative realized funding in 3 days ending at previous 01 UTC (lagged by 23h or more) exceeds 15bp for the proposed side or has a gap. Set its weight to zero and shrink larger side to retain equal dollars. Never force a substitute or go long/short on funding alone.",
+  "selection": "Highest 2023-24 Sharpe among candidates reporting both years positive, positive stressed net total, price contribution positive before funding in both years and positive excluding top 3 calendar days. No fitted parameter. At most one survives. Report all in reused 2025/26.",
+  "execution": "Same seven daily staggered sleeves, rebalanced net. Compare original seven-day price-derived flow and a constant equal-dollar benchmark of zero. No trading recommendation. Test vintage and fee sensitivity."
+}

@@ -1,0 +1,14 @@
+{
+  "source": "https://huggingface.co/datasets/ochinimus/crypto-liquidation-ticks",
+  "creator": "ochinimus",
+  "license": "CC BY 4.0",
+  "filename": "liquidations_full_20260807.csv",
+  "sha256": "c07351b498ea8cbe6e3255cff25f9d5bafd1b48c54019bd67ddeda7d2dc853c8",
+  "rows": 859499,
+  "symbols": 683,
+  "duplicates": 0,
+  "start": "2026-07-10 12:11:00.260000+00:00",
+  "end": "2026-08-06 23:59:40.644000+00:00",
+  "empty_bins": 201,
+  "changes": "Binance only, UTC 5-minute notional sums and print counts per symbol and side."
+}

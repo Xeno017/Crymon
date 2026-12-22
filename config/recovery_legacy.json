@@ -1,0 +1,6 @@
+{
+  "reason": "Stock and commodity futures can also be quoted in USDT. Robustness with a roster known before the 2025 evaluation window. No assumption of survival in the test years.",
+  "first_month_before": "2025-01",
+  "exclude": ["PAXGUSDT","USDCUSDT","BTCDOMUSDT","BLUEBIRDUSDT","FOOTBALLUSDT","DEFIUSDT"],
+  "interpretation": "Older-contract proxy, no historical metadata certification. Remove newer tokens as well as newer TradFi listings. Recompute breadth, ranks and equal gross trades inside subset. Never infer missing exits from delisting."
+}

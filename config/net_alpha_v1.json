@@ -1,0 +1,29 @@
+{
+ "purpose": "Net-return exploration. Do not promote a pure funding trade. Price, activity and order flow are primary signals.",
+ "universe": "USDT perpetual archive names in the previous legacy roster plus a separate 2025 Jan-Oct debut cohort excluding PAXG. No requirement of future survival or current tradability. Prior 28 daily bars active, 24h quote >= 5m USDT and trailing med 28d >= 10m USDT. Report higher turnover floor separately. No fillability inferred from archive status.",
+ "timing": "UTC midnight on day d, using only d-1 and earlier completed hourly bars. Fill proxy at d 01:00 UTC, secondary at 05:00 and d+1 01:00. Rank after filtering observable eligibility. Hold 7 days, average all 7 starts as equal capital sleeves, 3 days as secondary. Equal long and short dollars; no discretionary intervention. No forward information in selection. Position sizes fixed at entry. 10000 USDT gross capacity proxy.",
+ "train": "2023-04 through 2024-12 legacy. Do not use 2025+ when computing initial ranking or determining sign.",
+ "comparisons": "2025 and Jan-Nov 2026 legacy. Additional external pool is Jan-Oct 2025 listings, separately report 2025 (thin) and 2026. History reused in previous research, not a pristine forward holdout.",
+ "cost": {"fee_bp":5,"slip_floor_bp":5,"impact_scaler":1,"stress_floor_bp":15,"gross_usdt":10000,"unobserved_funding_bp":30,"unresolved_exit_loss":0.10},
+ "settlement": "Archive rate * contemporaneous mark open / entry. Open and close at non-settlement hours for most contracts. Check both settlement conventions. Missing funding or marks charged reserve in stress, never silently set to zero. Report losses from unresolved prices separately.",
+ "primary": "Net return on fixed gross after separate taker fee, adverse slippage and funding, long and short attribution, 28-day calendar bootstrap and multiple comparison adjustment. Hurdles: positive across both evaluation periods, both universes when supported, positive pooled lower bound, robust to 20bp all-in before funding, delayed orders, missing exits, funding uncertainty and largest contributors. Historical-only; no capital allocation.",
+ "factor_signs": {
+   "reversal": "Negative prior 3d log return; contrarian baseline",
+   "trend": "28d minus latest 3d return, excluding immediate reversal",
+   "flow": "Prior 7d net taker buy share",
+   "absorption": "7d normalized price change minus net aggressive flow, passive demand",
+   "exhaustion": "Reversal after volume bursts: negative 3d return plus log volume amplification",
+   "decay": "Negative log prior week turnover relative to earlier three weeks; avoid overheated names",
+   "lottery": "Negative largest prior 14d positive hourly jump, fade pump susceptibility",
+   "jumpfade": "Negative concentration of gains into top positive hours minus subsequent retention",
+   "lowrisk": "Negative 14d realized hourly volatility",
+   "consistency": "28d fraction of positive hours minus directional return rank, steady gains vs isolated jumps",
+   "resilience": "Beta-adjusted return conditional on BTC negative hours over 28d",
+   "impact": "Difference in price response to equal positive and negative flow",
+   "liquidity": "Log prior 28d median USD turnover, liquid vs thin",
+   "crowded": "Negative 7d aggregate active order imbalance with trading-count expansion",
+   "drought": "Long stable trade sizes vs fragmented turnover and volume acceleration",
+   "selloff": "Buy sustained 28d winners on short-term pullback"
+ },
+ "reject": "Do not select or flip direction after inspecting 2025 or 2026. Summarize negatives. Document any new exploratory hypothesis distinctly. Rank with minimum 25 eligible assets. Five equal breadth buckets. Initial thresholds cost scenarios, not current exchange fee claims."
+}

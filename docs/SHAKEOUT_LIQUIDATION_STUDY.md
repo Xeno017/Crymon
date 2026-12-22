@@ -32,3 +32,28 @@ Keep the historical proxy unchanged as the control. After 30 days of uninterrupt
 Compare shock-only and shock-plus-observed-liquidation on identical dates/assets for 4h and 24h outcomes, with a one-hour execution delay, actual funding, 10/30 bp one-way fees, spread stress, month/coin concentration, and 14-day calendar-block uncertainty. Freeze formula and threshold before first prospective observation. Do not promote a factor unless the incremental result is positive across at least 180 prospective daily decisions and survives cost, capacity and missing-stream checks. The historical proxy is a promising lead for *uptrend dips only*; it is not evidence that liquidation data add predictive value.
 
 Evidence snapshots: [event summary](results/shakeout_proxy_summary.csv), [year and month robustness](results/shakeout_proxy_robustness.csv), [protocol](results/shakeout_proxy_protocol.json). Full event rows are generated locally under ignored `outputs/`.
+
+## Post-screen matched audit, 2026-12-08
+
+The original event rule was held fixed. As a further *descriptive* check on
+the reused 2023–2024 sample, each uptrend-dip event was compared with five
+same-coin, same-month positive-trend, high-volume hours nearest in prior
+168-hour volatility, prior 24-hour trend strength and BTC prior 24-hour
+return. Candidate control hours within 24 hours of any adverse shock for that
+coin were excluded. Matching uses only pre-outcome covariates. Uncertainty
+resamples 14-day calendar blocks so same-day events across coins move
+together.
+
+| Year | Matched events | 24h event minus control | 14-day block interval | After unit-BTC subtraction, excluding BTC | Adjusted interval |
+|---|---:|---:|---:|---:|---:|
+| 2023 | 949/953 | +0.98 pp | +0.09 to +1.85 pp | +0.84 pp | +0.13 to +1.48 pp |
+| 2024 | 754/758 | +0.91 pp | -1.19 to +3.19 pp | +0.50 pp | -1.52 to +2.52 pp |
+
+The 2024 result remains statistically unresolved. Median squared scaled
+matching distance is about 5 in both years, indicating imperfect overlap.
+The BTC subtraction assumes a unit beta and is a diagnostic, not a fitted
+hedge or executable return. Controls may be reused across events. These
+results exclude funding, fees, spread, margin and historical liquidation
+observations. They do not justify promoting the proxy into a trading rule.
+See [matched results](results/shakeout_matched_robustness.csv) and
+[protocol](results/shakeout_matched_protocol.json).

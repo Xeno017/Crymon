@@ -1,0 +1,15 @@
+{
+  "id": "common_shock_ranks_v1",
+  "design": "Exploratory on reused history. All hourly shocks with an observed confirmation, >=10 contemporaneous names. Cross-sectional Spearman IC and equal-event top vs bottom quintiles. No selection using future exit availability. Alphabetic tie break for trades. One hour buffer to entry.",
+  "features": {
+    "pressure": "Recovery aggressive sell fraction less shock aggressive sell fraction. Persistent selling can signal absorbed supply or delayed selling.",
+    "squeeze": "Shock log loss normalized by trailing 168h RMS.",
+    "resilience": "Recovery log return normalized by shock log range.",
+    "attention": "Log shock turnover vs preceding 24 hour average.",
+    "overhang": "Prior 24h log return normalized by trailing 168h RMS.",
+    "quiet": "Negative recovery to shock log-range ratio."
+  },
+  "target": "24h open return. Direction fixed by average 2023-24 IC on matured labels before 2025. 2025 and 2026 diagnostic. 4h and delayed 24h secondary. Incomplete groups excluded from IC and from paired spread, separately reported with missing legs stressed against us at 100%.",
+  "inference": "14-day calendar bootstrap on decision-level IC and net spread. Two-sided IC and spread tests x6 = 12. 10bp per side, 30bp stress, no funding. No performance claims.",
+  "min_names": 10, "tails": 5, "cutoff": "2025-01-01T00:00:00Z"
+}

@@ -1,0 +1,7 @@
+{
+  "status":"Post-hoc. Prompted by different results for the two initial baskets. Cannot be treated as a fresh prospective test. Earliest cycle and post-Oct 2025 debut proxies are supplemental.",
+  "signal":"14-day equal-day average of signed taker-buy share, i.e. mean of 2*taker_buy_USDT/total_USDT - 1. Same 7-day sleeves with 01:00 execution and full fee, slippage, funding and reserve.",
+  "eligible":"Same active/turnover gates. For listings before November 2025, retain two frozen archives. For later debuts, require matching Binance spot monthly 1h archive in a month ending before the signal and no earlier than futures debut month. Exclude XAUT and PAXG. Spot co-listing is a proxy, not point-in-time instrument certification.",
+  "age":"Use the first archive month (first day UTC as proxy, not exact launch time) in local directory snapshot back to earliest available. Report fixed young <= 24 months and older separately, 12-month narrower sensitivity, equal per-age two-sleeve and all names unstratified. Exclude future information in rank and never rebalance on outcomes. At least 25 eligible names per book. A small external cohort (<25) may be described with 10 minimum as exploratory only.",
+  "controls":"Price and funding contribution, price-only net, factor profit against five best contracts and days removed, 1% per-name cap before vintage scaling, year-level liquidity, concentration and adverse 30bp costs. No selecting new winners. Report every universe."
+}

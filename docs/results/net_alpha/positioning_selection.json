@@ -1,0 +1,17 @@
+{
+  "topic": "positioning",
+  "proxy": false,
+  "train_through": "2024-12-31",
+  "primary": [
+    "retail_fade",
+    "flush_rebound",
+    "oi_density"
+  ],
+  "rule": "Up to three highest development daily Sharpe with positive net by year, stress and ex-best-three. If empty, no selection. All results remain exploratory. Report every considered factor.",
+  "plan": "752cce2b81f4211ab3be6aecdf2577bd134ccc260895e872369fafae83b8f6f9",
+  "script": "9f8ef0e6eedd2d7c283e49012c43d9f2d21576a463048b73c02fce96b81deb00",
+  "inputs": [
+    "cc2da2d1af46baa3c55e57bb0bb84a6708c3c261dee5b076cb9e5ac5bbbc2677",
+    "32a0cd601d2aa3c1d876ddb6ee44fe0d519356a32e851effb9bfec37a4cfd524"
+  ]
+}

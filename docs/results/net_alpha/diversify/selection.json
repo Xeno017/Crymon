@@ -1,0 +1,22 @@
+{
+  "family": [
+    "small_jumps",
+    "anti_chase",
+    "stable_range",
+    "quiet_trend",
+    "improving_depth",
+    "even_volume",
+    "steady_gains",
+    "fewer_trades",
+    "wick",
+    "compression",
+    "defensive",
+    "upside_fade",
+    "mature_volume",
+    "resilient",
+    "trade_size",
+    "tail_balance"
+  ],
+  "selected": [],
+  "rule": "2023/24 positive each, positive aggregate joint and ex5, abs corr < .35 each"
+}

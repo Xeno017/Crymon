@@ -1,0 +1,18 @@
+{
+ "goal": "Differentiate futures deleveraging from high sell flow. No claim of liquidations. Before looking at any positioning effects.",
+ "schedule": "Sunday 00:00 UTC on price-eligible contracts. Use Saturday metrics no later than 22:55, discard stale last snapshots older than 60 minutes. One hour extra publication delay before execution at Sunday 01 UTC. Hold one week. Subsequent entry lag trials at 05 UTC and next day. Require consistent trailing raw metric coverage. No future quote-based substitution.",
+ "thresholds": "Same price and volume eligibility as net_alpha_v1. Minimum 25 valid members each cohort, equal long and short notionals.",
+ "hypotheses": {
+  "large_account_gap": "Top accounts long/short vs total account ratio; positive",
+  "size_conviction": "Position-based top long/short vs top account-count ratio; positive",
+  "retail_fade": "Negative log all-account long/short; fade crowd",
+  "oi_flush": "Negative change in base contract open interest during Saturday",
+  "disagreement": "Top-size vs all-account net long participation",
+  "oi_density": "Lower OI notional relative to 7d USD traded",
+  "flush_rebound": "Negative prior day price change and negative OI change",
+  "position_shift": "Change of top-vs-all net long participation during Saturday",
+  "capitulation": "Three-day price weakness with OI flush, and top-side accumulation",
+  "flow_tension": "Top-side position accumulation conditional on net sell pressure"
+ },
+ "coverage": "Attempt every Saturday before eligible Sunday. Archive gaps and duplicates excluded, multiple comparisons apply. Use expanding historical split, no tune on later dates."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "minute_external_names_v1",
+  "selection": "Next ten old config names with complete 47 monthly hourly archives and trading in first and last hour, skipping ARB and OP due to 2023 starts. Fixed survivor bias. Distinct names, overlapping dates and market, no independent prospective test.",
+  "symbols": ["LTCUSDT","BCHUSDT","TRXUSDT","ATOMUSDT","NEARUSDT","ETCUSDT","FILUSDT","APTUSDT","UNIUSDT","AAVEUSDT"],
+  "clock": "Exactly minute_recovery_v1. Ordinary down breaks. Features through minute +5. Enter at +6. No threshold tuning.",
+  "primary": "At least 5 log bp close discount vs mark predicts higher probability of MAE <= -1% over next 30m. Need both later years same sign and positive 95% 14-day block lower bound. Assess incremental vs shock size, vol and post range in prediction.",
+  "secondary": "Post-shock range ratio adds to baseline for tail forecast. Evaluate 2025-26 with expanding annual fit. Test transport from first ten only. Confirm drawdown avoidance vs its opportunity cost. Preserve absolute returns and adverse states together.",
+  "negative_controls": "Do not flip the failed long into short. Report other tags, delay, calendar-cluster robustness and within-asset cuts without strategy approval."
+}

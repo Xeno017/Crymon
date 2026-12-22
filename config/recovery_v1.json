@@ -1,0 +1,26 @@
+{
+  "id": "usdt_hourly_recovery_v1",
+  "study": "Exploratory. Previously inspected history. No optimization on yearly results.",
+  "source": "binance_usdt_2023_2026",
+  "start": "2023-01-01T00:00Z",
+  "end_exclusive": "2026-12-01T00:00Z",
+  "development_end_exclusive": "2025-01-01T00:00Z",
+  "minimum_prior_24h_usdt": 1000000,
+  "minimum_shock_usdt": 10000,
+  "shock_log_loss": 0.02,
+  "shock_rms_multiple": 2,
+  "cooldown_hours": 30,
+  "timing": "t is open time of shock. Observe through t+1 bar close. Decide at t+2. Enter at t+3 open, exit t+7 (secondary) or t+27 (primary).",
+  "primary": "Down break (close below prior 24h low), calm subset prior 24h/168h RMS <=0.8. Report separately from remaining shocks. Long only.",
+  "signals": {
+    "reclaim": "recovery close above prior 24h floor",
+    "absorption": "aggressive sellers still dominate recovery hour while close rises vs shock close",
+    "stabilization": "recovery log range <= half shock log range",
+    "fragmentation": "shock average trade size below prior aggregate 24h average",
+    "quiet_btc": "BTC 24h RMS before shock below its own 168h RMS"
+  },
+  "targets": "Positive 24h return net of 10bp/side and drawdown below -3% from entry within 24h. Also report mean, 30bp/side and delayed fills.",
+  "inference": "14 calendar day blocks resampled jointly across assets. Control family of 5 signals x 2 directions of interest (net return and adverse event). Report all years. Check sensitivity to missing paths, market clusters, largest contributors and costs.",
+  "gate": "Positive incremental and absolute price proxy after 30bp each side in both later years, positive pooled lower bound, event and exit coverage, actual funding, liquidity and independent forward confirmation required for deployment. Risk score requires incremental forecasting vs shock severity and pre-volatility.",
+  "source_scope": "All names in locally audited monthly snapshot. No assertion of historical listing eligibility or merged asset identity."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "recovery_transfer_v1",
+  "reason": "Post-screen fixed transfer to a third cohort without fitting its outcomes. Shared market calendar, not prospective.",
+  "symbols": ["SUSHIUSDT","COMPUSDT","SNXUSDT","CRVUSDT","YFIUSDT","1INCHUSDT","ZRXUSDT","BATUSDT","DASHUSDT","ZECUSDT"],
+  "start":"2024-12", "end":"2026-11",
+  "selection":"Next ten config names, common surviving histories. December 2024 used for warm-up only. Reuse the UM minute replay and cadence. Evaluate ordinary events from 2025.",
+  "primary":"Expansion log(H/L) during confirmation divided by log(H/L) during shock. Does adding it to baseline logistic lower Brier of the next 30m -1% hit on both yearly folds? Fit only on the first ten names with matured labels before the respective year.",
+  "secondary":"Replicate 5 log bp discount conditional spread vs all other events in the same cohort, +6m entry. Separately test a 20 log bp discount threshold fixed by roundtrip 10bp per side. Require positive absolute PnL after 10 and 30 bps/side in each year with 95% lower bound, delay and asset stability for economic evidence.",
+  "inference":"Calendar 14-day bootstrap with days shared by symbols. 3 primary comparisons: Brier gain, 5bp net differential and 20bp absolute net at 10bp cost. Bonferroni x3. Also report 28d blocks. No forward alpha approval."
+}

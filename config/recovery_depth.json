@@ -1,0 +1,9 @@
+{
+  "version": "book_liquidity_v1",
+  "scope": "Only ordinary down-break +5 discount >=20 log bp, 2025 and Jan-Nov 2026 fixed 30 names and 2024-Nov 2026 previous-Dec rotation (no PnL selection). Collect day(s) containing relevant signal windows. No clock substitution.",
+  "source": "Binance USD-M daily bookDepth. Use same percentage bands -1 and +1 across schema changes. Aggregate notional is not a bid-ask quote, fill or volume traded.",
+  "checks": "At least 3 distinct two-sided updates in the 5 minutes after break and 12 in pre-event 30 minutes, at least 2 distinct values each side per window, newest snapshot within 90s of decision. Reject nonpositive, duplicate and crossed implied band VWAP. Reject 2026-09-03 through 2026-09-06 as disputed period. Keep failures.",
+  "signal": "Median bid notional in [break, break+5m) divided by median in [break-35m, break-5m). Recovered if >=1. Compare recovered and depleted on 10bp per-side absolute net +6 to +36. No book data after the decision.",
+  "exposure": "Stress USD 1000 order using 1% aggregate bid depth. Position <=0.1% of most recent one-percent bid notional, only a capacity diagnostic. Never describe as a fill.",
+  "hypothesis": "Bid restoration predicts a more reliable rebound after extreme negative dislocation. Require positive net and positive incremental 14d calendar block lower bounds, including 30bp one-way stress and delayed fills in annual rotation. No approval based on archived data."
+}

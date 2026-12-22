@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "period": "2024-01 to 2026-11",
+  "sample": "26 retrospective cases in config/altcoin_case_study.json",
+  "new_1d_archives_verified": 598,
+  "over_100x": 0,
+  "over_10x": 10,
+  "definition": "maximum forward trough-to-peak daily close multiple after seven consecutive days with >=$100k futures quote volume",
+  "limitations": "hindsight case selection; no pre-futures-launch return, DEX data, manipulation label, funding-adjusted return or execution model"
+}

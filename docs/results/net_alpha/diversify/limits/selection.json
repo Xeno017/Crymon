@@ -1,0 +1,22 @@
+{
+  "family": [
+    "trend28",
+    "trend84",
+    "alignment",
+    "breadth28",
+    "breadth84",
+    "breakout",
+    "residual84",
+    "slow_reversal",
+    "low_range_trend",
+    "slow_strength"
+  ],
+  "selected": [
+    "alignment",
+    "breadth28",
+    "breadth84",
+    "trend28",
+    "trend84"
+  ],
+  "rule": "2023/24 positive each, positive aggregate joint and ex5, abs corr < .35 each"
+}

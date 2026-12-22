@@ -15,6 +15,19 @@ recorded alongside results.
 - [Factor Lab and model benchmarks](docs/FACTOR_LAB.md)
 - [Verified research archive](docs/research/2026-12-12/README.md)
 
+## Portfolio and execution studies
+
+- [Research index and local dashboard](RESEARCH_LOCAL.md)
+- [Order flow, trend and single-asset concentration](docs/DIVERSIFICATION.md)
+- [Matched liquidation events and execution audit](docs/CASCADE_RESEARCH.md)
+- [Liquidity recovery](docs/RECOVERY_RESEARCH.md)
+- [Three-day options and trend direction](docs/OTM_TREND.md)
+
+These historical experiments reuse selection dates. They provide exploratory
+benchmarks only. The single-coin workbench below remains available. For the
+separate portfolio dashboard, install `requirements-dashboard.txt` alongside
+the project dependencies and run `streamlit run dashboard/app.py`.
+
 ## Start here: a single-coin experiment
 
 1. **See an event.** Download and open the [standalone BTC replay](docs/examples/crymon-btc-dashboard.html).

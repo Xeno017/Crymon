@@ -1,0 +1,6 @@
+{
+  "id": "prior_cycle_reversal",
+  "evaluation": "Backcast on all 2022 UM USDT 1h objects from the existing listing snapshot, including names no longer represented in 2023. No reuse as a tuning set. Year starts cold. Do not bridge gaps. Retain the historical file identifiers.",
+  "primary": "Negative trailing 24h return divided by 168h hourly RMS before shock. Same active, cooldown, confirmation, universe, timing, group size and IC rules as the post-2024 clock panel. Require positive IC with 95% calendar 14d lower bound. Compare unnormalized reversal on exactly these same clocks.",
+  "secondary": "Unit gross price-only long-short PnL and delayed entry. No validation of funding or actual fill for this backcast. This is an earlier cycle, not a forward test."
+}

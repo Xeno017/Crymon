@@ -1,0 +1,6 @@
+{
+ "stage": "Exploratory follow-up after examining original 2023-26 yearly tables, before inspecting early-cycle results. Related variants on reused data are not independent confirmations.",
+ "reason": "Of 25 price/flow variants, nonlottery showed positive aggregate modeled net in all six period-cohort combinations. It did not win the development screen. Disclose this selection. Reuse exact ranks and score. New names may be disproportionately responsible.",
+ "definition": "Percentile rank of trailing 14-day mean signed daily taker notional imbalance minus percentile rank of positive hourly squared returns as a fraction of all hourly squared returns over the same 14 days. High asymmetric moves receive a penalty. Neither funding nor open interest enter ranking.",
+ "tests": "Reproduce all prior fee and rolling concentration checks. Require status separate for earlier 2021-22 regime, younger and older relative-age rosters, and independently confirmed late spot debut names. Repeat 5-minute same-side participation proxy and $10 trade minimum. Look at censoring, tail exposure, per-name influence, IC and mark-to-market. Report 35-way and block correction. No upside claim from signs alone."
+}

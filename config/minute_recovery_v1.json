@@ -1,0 +1,19 @@
+{
+  "id": "usdt_minute_recovery_v1",
+  "baseline": "Crymon single coin down-break clocks, adapted from spot to USDT-M futures. Preselected first ten configured instruments, not an investable historical universe.",
+  "upstream": "616bc2bd30824df22dfe874130869c6012bca768",
+  "symbols": ["BTCUSDT","ETHUSDT","BNBUSDT","SOLUSDT","XRPUSDT","ADAUSDT","DOGEUSDT","AVAXUSDT","LINKUSDT","DOTUSDT"],
+  "start": "2023-01", "end":"2026-11",
+  "study": "Retrospective. 2023-24 development, 2025 and 2026 Jan-Nov reused temporal replications. No tuning.",
+  "clock": "5m bars on UTC boundaries. 24 prior bars. Start inside, negative body >=50 log bp, close >=10 log bp below floor. Calm width <=0.8%, abs drift <=0.25%, >=4x RMS. Ordinary width >=1.2% or drift >=0.4%. 70m cooldown jointly across arms, by asset. Baseline entry +1m, confirm +6m, stress +11m after shock close. Hold each for 30m.",
+  "conditions": {
+    "reclaimed": "5m close re-enters prior range or better",
+    "seller_exhaustion": "shock sell share >0.5, next 5m taker sell share <=0.5",
+    "resilient": "next 5m has positive open-close return despite net aggressive selling",
+    "range_decay": "next log high-low range <=50% shock range",
+    "discount": "futures close is 5 or more log bp below mark at confirmation"
+  },
+  "targets": "For calm primary, ordinary secondary: next 30m long net realized proxy, and adverse excursion hitting -1% of entry (risk). Compare tag present vs absent on common clock at +6 min. Separate +1/+11 estimates. Bonferroni 10 endpoints within each arm. Cost gates 10 and 30bp each side, observed funding using mark open. No book, slippage or listing assumption treated as proven.",
+  "success": "Positive absolute net after 30bp and paired increment in both later years, positive joint lower bounds, independent forward evidence needed for trading. Risk tags require incremental forecast over lagged-volatility, severity and calendar controls.",
+  "coverage": "Retain every formed decision. Require uninterrupted positive activity through exit, exact funding schedule coverage. Use mark only as diagnostic and funding valuation, never a fill."
+}

@@ -1,0 +1,9 @@
+{
+  "primary": [
+    "flow_liquid"
+  ],
+  "train_end": "2024-12-31",
+  "proxy": true,
+  "script": "3a4203dc10ea7f50e74f8a90f5a854baceb6d8d2792e05f7f4bc5889ad28d027",
+  "plan": "6713e843a31d4cb53124a54b2d33e55764cfad74084803cd87003e8a04d7963b"
+}

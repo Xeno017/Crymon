@@ -1,0 +1,15 @@
+{
+  "topic": "technical",
+  "proxy": false,
+  "train_through": "2024-12-31",
+  "primary": [
+    "flow"
+  ],
+  "rule": "Up to three highest development daily Sharpe with positive net by year, stress and ex-best-three. If empty, no selection. All results remain exploratory. Report every considered factor.",
+  "plan": "898292e2cc0ae89b6ea8130b75ff8e7ff089139541e816c21a7107ec021449c7",
+  "script": "9f8ef0e6eedd2d7c283e49012c43d9f2d21576a463048b73c02fce96b81deb00",
+  "inputs": [
+    "f27ddddfdf525c90c5c8823db9c9f8a800686c14e2e8595e18caa06a65f36f93",
+    "b6a3c4d4aaddc1aa361cc63fb30c7d9861b263cbe574edec317e10c964170bdc"
+  ]
+}

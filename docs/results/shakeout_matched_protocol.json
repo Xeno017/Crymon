@@ -1,0 +1,9 @@
+{
+  "status": "completed",
+  "type": "post-screen descriptive; reused 2023-2024",
+  "event": "unchanged original uptrend-dip 24h events",
+  "control": "same symbol/month/positive trend/high volume, non-shock and more than24h from any adverse shock; five nearest by prior168h volatility, prior24h trend and BTC prior24h return, standardized within pool",
+  "inference": "2000 circular 14-calendar-day block resamples per year; same-day cross-coin events stay together",
+  "market_adjustment": "diagnostic only: subtract simultaneous BTC24h return from each non-BTC event and matched-control outcome; unit BTC beta assumed, not fitted",
+  "limitations": "no liquidation observations, funding, fees, spread or executable fills; retrospective matching is descriptive, not a prospective trading rule"
+}

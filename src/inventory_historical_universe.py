@@ -68,17 +68,25 @@ def main():
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--limit", type=int, help="Alphabetical pilot only; cannot establish full coverage")
     parser.add_argument("--tag", default="historical_universe")
+    parser.add_argument("--start", default="2023-01")
+    parser.add_argument("--end", default="2026-11")
     args = parser.parse_args()
     if args.workers < 1 or args.workers > 16 or args.limit is not None and args.limit < 1:
         raise ValueError("Invalid worker or pilot limit")
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", args.tag):
         raise ValueError("Invalid output tag")
+    if not re.fullmatch(r"20\d{2}-(?:0[1-9]|1[0-2])", args.start) or not re.fullmatch(
+        r"20\d{2}-(?:0[1-9]|1[0-2])", args.end
+    ) or args.start > args.end:
+        raise ValueError("Invalid monthly date range")
     out = ROOT / "outputs"
     cache = ROOT / "data/inventory" / args.tag
     cache.mkdir(parents=True, exist_ok=True)
     progress = {"status": "running", "endpoint": BASE, "root_prefix": PREFIX,
         "source": "endpoint bucket discovered from official data.binance.vision directory HTML; standard regional S3 hostname",
-        "period": "2023-2024", "scope": "pilot" if args.limit else "all USDT archive prefixes",
+        "period": f"{args.start} through {args.end}",
+        "study_start": args.start, "study_end": args.end,
+        "scope": "pilot" if args.limit else "all Binance USDⓈ-M USDT hourly-klines prefixes",
         "limitations": "retrospective directory only; SHA covers fetched XML, not archive contents; ETag is not SHA256; names not joined across rebrands; archive dates are not listing/delisting dates; no new return holdout"}
     status_path = out / f"{args.tag}_protocol.json"
     status_path.write_text(json.dumps(progress, indent=2), encoding="utf-8")
@@ -96,7 +104,7 @@ def main():
                 symbol = jobs[job]
                 try:
                     _, entries, source_pages = job.result()
-                    summary, study = summarize_archives(symbol, entries)
+                    summary, study = summarize_archives(symbol, entries, args.start, args.end)
                     rows.append({**summary, "in_fixed50": symbol in fixed})
                     objects.extend(study)
                     pages.extend(source_pages)

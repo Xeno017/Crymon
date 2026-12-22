@@ -1,0 +1,13 @@
+{
+  "status": "verified local-derived sample",
+  "event_source": "Binance USD-M hourly klines; event definitions and matching in rebound_expansion_protocol.json",
+  "event_rows": 5062,
+  "selected_chart_events": 18,
+  "sample_hourly_bars": 2178,
+  "event_table_sha256": "9a130ba9468f0fa3d3385fdd6ed7e4b0945b2d585e735f44c86840a6bd704473",
+  "bar_sample_sha256": "3b384231b81426a84f7ac9071a0765a7c750b3ae3e7ced7c50209ed2f7b21be5",
+  "source_event_archive_table_sha256": "26b7de594ee482995b0e000eb3578a5361720aa5cb4d7c586230fa5fca117701",
+  "source_research_panel_sha256": "92c90697cae70a755aa1fbd8034373972e7251007b09deceacacbbbd5a9b337c",
+  "selection": "middle dated event for each available 2024-2025 year/symbol among BTC, ETH, BNB, SOL, XRP, ADA, DOGE, AVAX and LINK; selected from symbols present in the bundled 20-asset hourly panel",
+  "limitations": "UI sample is not a replacement for full local data; chart samples cover selected events only. No DEX, liquidation or historical trading-status evidence is implied."
+}

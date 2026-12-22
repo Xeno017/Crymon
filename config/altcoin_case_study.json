@@ -1,0 +1,10 @@
+{
+  "status": "retrospective exploratory case sample; selected after observing market history",
+  "period": ["2025-01", "2026-11"],
+  "source": "Binance USD-M official monthly 1d klines, SHA-256 and ZIP CRC verified",
+  "selection": "Eight highest 2024 verified futures run-ups plus named 2024-2025 speculative/meme listings; not an unbiased population or untouched test",
+  "symbols": [
+    "1000PEPEUSDT", "WIFUSDT", "OMUSDT", "REEFUSDT", "RSRUSDT", "JASMYUSDT", "1000FLOKIUSDT", "CKBUSDT",
+    "TRUMPUSDT", "MELANIAUSDT", "FARTCOINUSDT", "PNUTUSDT", "VIRTUALUSDT", "AI16ZUSDT", "BRETTUSDT", "BOMEUSDT", "ACTUSDT", "GOATUSDT", "MOODENGUSDT", "PENGUUSDT", "1000CATUSDT", "1000CHEEMSUSDT", "1MBABYDOGEUSDT", "POPCATUSDT", "TURBOUSDT", "NEIROUSDT"
+  ]
+}

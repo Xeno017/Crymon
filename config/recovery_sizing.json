@@ -1,0 +1,6 @@
+{
+ "purpose": "Post-screen economic use, no optimization. Ordinary 2026 Jan-Nov, fixed30 and rotating20 separately. Only prior 2023-25 first ten training. Frozen risk_model.",
+ "exposure": "Equal static cash sleeve per symbol (including inactive). At each decision full sleeve when probability below training 75th percentile, half otherwise. No compounding. Independent 70 minute cooldown prevents overlaps. Compare to constant-size sleeves on identical labeled rows, scaled to identical total entry notional spread over all events within cohort. This retrospective comparator uses sample average size; not deployable.",
+ "risk": "Adverse excursion loss at entry <= -1%, 5% expected shortfall on aggregate UTC entry-day returns, exposure-normalized path losses versus controls. Capital fractions include cash. Entry minute assigns entire 30m result to that day. Missing outcome bounds and active trade days. Compare relative to both a size-matched baseline risk model and constant allocation.",
+ "cost": "Real funding schedule where verified, 10 and 30bp per leg; replay only. Include a separate sensitivity excluding positions straddling a UTC hour, using prices only. No realized cash series when missing."
+}

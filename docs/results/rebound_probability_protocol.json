@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "type": "retrospective post-screen diagnostic",
+  "training": "fixed50 2024 uptrend dips",
+  "tests": "fixed50 2025/2026 and outside26 2024-2026",
+  "label": "next-open to 24h later open return >3%, before costs",
+  "features": [
+    "shock_sigma",
+    "volume_multiple",
+    "close_location",
+    "sweep_reclaim",
+    "prior_30d_runup",
+    "relative_strength_24h",
+    "btc_prior_24h"
+  ],
+  "model": "L2 logistic, penalty=10, no tuned hyperparameters",
+  "baseline": "constant 2024 training event rate",
+  "warning": "All years were previously inspected; outside26 is retrospectively selected. No fresh holdout, execution claim or liquidation labels."
+}

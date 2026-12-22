@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Crymon · 急跌后的反转与风险</title>
+<style>
+:root{color-scheme:dark;--bg:#09121c;--panel:#101e2b;--line:#253748;--ink:#edf4f7;--sub:#a3b7cb;--mint:#64e2bb;--amber:#ffbf80}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.65 "Segoe UI","Microsoft Yahei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:30px clamp(14px,4vw,48px) 48px}header,nav,.line,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{border-bottom:1px solid var(--line);padding-bottom:15px}
+.brand{font:600 16px Consolas,monospace;letter-spacing:.16em;color:var(--mint)}
+h1{font-size:clamp(24px,4vw,38px);margin:22px 0 4px;letter-spacing:-.04em}h2{font-size:18px;margin:0 0 10px}
+p{margin:4px 0 16px;color:var(--sub)}small,.muted{color:var(--sub);font-size:13px}nav,.tools{justify-content:flex-start;margin:14px 0}
+button,select{border:1px solid var(--line);border-radius:6px;padding:8px 12px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}button:disabled{opacity:.4;cursor:default}
+button.active,button:hover:enabled{color:var(--mint);border-color:var(--mint)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card,article{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:17px;min-width:0}
+.big{font-size:clamp(19px,3vw,29px);font-weight:600;display:block;margin:4px 0;color:var(--mint)}
+article{margin:14px 0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{border-bottom:1px solid var(--line);text-align:right;padding:8px 11px;font-size:14px}th{color:var(--sub);font-weight:500}td:first-child,th:first-child{text-align:left}tr:last-child td{border:0}tr:hover td{background:#183041}
+.hot{color:var(--amber)}.good{color:var(--mint)}.bar{background:#223446;border-radius:2px;overflow:hidden;display:inline-block;width:80px;height:8px;margin-left:10px}i{display:block;height:100%;background:var(--mint)}
+@media(max-width:750px){.cards{grid-template-columns:repeat(2,1fr)}.card,article{padding:12px}th,td{padding:7px 8px}}
+</style>
+<main>
+<header><span class="brand">◈ CRYMON / EVENT LAB</span><small>BINANCE UM · USDT　|　UTC　|　离线复盘</small></header>
+<h1>急跌之后，哪些币反弹更强？</h1>
+<p>用同一时刻的合约比较收益排名，用急跌后五分钟的振幅估算下一段下行风险。两项研究都未通过实盘收益验证。</p>
+<nav><button class="active" onclick="tab(0)">01　反转排名</button><button onclick="tab(1)">02　风险事件回放</button><button onclick="tab(2)">03　等本金减仓</button></nav>
+<noscript>请在本地浏览器启用 JavaScript。所有数据都已嵌入此文件。</noscript>
+<section id="rank"></section>
+<section id="risk" hidden>
+<div class="tools"><label>币池 <select id="pool"><option value="">全部</option><option value="minute">第一组</option><option value="replica">第二组</option><option value="challenge">第三组</option><option value="rotation">年度轮换</option></select></label>
+<label>合约 <select id="symbol"></select></label>
+<label>风险分组 <select id="flag"><option value="">全部</option><option value="high">较高</option><option value="low">其余</option></select></label>
+<button id="reset">重置筛选</button></div>
+<div id="observed" aria-live="polite"></div>
+<article><h2>区间校准</h2><p>比较每一档的平均预测概率与真实触及比例。小样本区间波动较大。</p><div id="calibration"></div></article>
+<article><div class="line"><h2>逐笔回放 · 2026 年 12 月 1–18 日</h2><div><button id="prev">上一页</button> <small id="count"></small> <button id="next">下一页</button></div></div>
+<p id="note"></p><div id="tape"></div></article>
+</section>
+<section id="size" hidden><div class="tools"><label>币池 <select id="book"><option value="rotation">年度轮换</option><option value="fixed">固定 30 币</option></select></label>
+<label><input type="checkbox" id="cross"> 只看不跨整点的交易</label></div><div id="budget"></div></section>
+<footer class="muted">历史研究 · 假设以开盘价成交 · 1 bp = 0.01% · 不连接交易账户</footer>
+</main>
+<script>
+'use strict';
+const data=/*PAYLOAD*/;
+const el=id=>document.getElementById(id);
+const num=(n,k=3)=>Number.isFinite(n)?n.toFixed(k):'—';
+const pct=n=>Number.isFinite(n)?num(n*100,2)+'%':'—';
+const bp=n=>Number.isFinite(n)?num(n*1e4,2):'—';
+const mean=x=>x.length?x.reduce((a,b)=>a+b,0)/x.length:NaN;
+const cards=rows=>'<div class="cards">'+rows.map(([a,b,c])=>'<div class="card"><small>'+a+'</small><b class="big">'+b+'</b><small>'+c+'</small></div>').join('')+'</div>';
+const table=(cols,rows)=>'<div class="scroll"><table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const panel=(title,hint,body)=>'<article><h2>'+title+'</h2><p>'+hint+'</p>'+body+'</article>';
+const names={pressure:'主动卖压变化',squeeze:'跌幅 ÷ 历史波动',resilience:'确认期反弹强度',attention:'成交额放大',overhang:'前 24 小时反转',quiet:'振幅收缩'};
+const controls={ic:'波动调整反转',plain:'简单反转',partial:'波动调整并控制其他特征',residual_plain:'简单反转并控制其他特征',liquid:'高流动性子集'};
+function tab(i){['rank','risk','size'].forEach((name,j)=>{el(name).hidden=i!==j;document.querySelectorAll('nav button')[j].classList.toggle('active',i===j)})}
+function rank(){
+ const p=data.simple.find(z=>z.period==='later'), c=data.costs.find(z=>z.period==='later'), a=data.prior.find(z=>z.factor==='pre_ret');
+ const old=data.legacy.find(z=>z.factor==='pre_ret'&&z.period==='later'), fee=data.older.find(z=>z.period==='later');
+ el('rank').innerHTML=cards([['简单反转 Rank IC',num(p.ic,4),p.ic_n+' 个完整时点'],['95% 区间',num(p.ic_lo)+' ~ '+num(p.ic_hi),'14 天联合区块重采样'],['2022 年回看',num(a.ic,4),a.pairs+' 个完整时点'],['含资金费净收益',bp(c.net10)+' bp','每轮均值 · 单边 10 bp']])+
+ panel('越早走弱的币，急跌后相对排名越靠前','简单反转按冲击前 24 小时跌幅排序。它是筛选后的对照。全体 USDT 档案含股票等传统资产，旧合约组限 2025 年前已有档案并剔除特定指数等。两组持仓收益均用区间资金费口径。',table(['简单反转','IC 时点','Rank IC','完整组合','净收益 bp','95% 区间 bp'],[['全体 USDT',p.ic_n,num(p.ic,4),c.complete,bp(c.net10),bp(c.lo)+' ~ '+bp(c.hi)],['旧合约子样本',old.n,num(old.ic,4),fee.complete,bp(fee.net10),bp(fee.lo)+' ~ '+bp(fee.hi)]]))+
+ panel('六个候选因子','2025 年至 2026 年 11 月，每小时至少 10 个币同步触发。方向由 2023–2024 年决定，正号表示原值越大越靠前。前后各五分之一多空等权，毛敞口为 1。下表未扣资金费。',table(['因子','方向','Rank IC','校正 p','毛收益 bp','单边 10 bp 后','单边 30 bp 后'],data.peers.map(z=>[names[z.factor],z.sign>0?'+':'−',num(z.ic,4),num(z.ic_p12,4),bp(z.gross),bp(z.net_24),bp(z.net30)])))+
+ panel('同一时刻，没有急跌的币也会反转吗？','同一时刻两组各至少 10 个有效样本。控制成交额、波动、冲击跌幅和恢复收益后，组间差异区间跨零。高流动性门槛为前 24 小时成交额 1,000 万 USDT。',table(['对照口径','时点','急跌 IC','未急跌 IC','差值','差值 95% 区间'],data.controls.map(z=>[controls[z.metric],z.n,num(z.shock,4),num(z.control,4),num(z.diff,4),num(z.diff_lo)+' ~ '+num(z.diff_hi)])))+
+ panel('简单反转组合的成本检验','按整点成交价近似结算名义本金。只比较多空两侧价格与资金费完整的时点。各时点可能重叠，不能把均值当成账户收益。下表除时点数外均为基点。',table(['期间','完整 / 全部','多头净收益','空头净收益','净 10','净 10 区间','净 30'],data.costs.map(z=>[z.period==='later'?'合计':z.period,z.complete+' / '+z.clocks,bp(z.long10),bp(z.short10),bp(z.net10),bp(z.lo)+' ~ '+bp(z.hi),bp(z.net30)])))+
+ panel('资金占用与缺失成交压力','初始 10,000 USDT，每个时点最多动用 1/24，单腿不超过冲击前小时均额的 1%。缺失腿按不同假设计入，回撤仅基于退出日结算，未计日内浮亏。',table(['单边成本','未知腿假设','累计净收益','退出日回撤','最大本金占用'],data.account.filter(z=>z.model==='plain').map(z=>[z.fee+' bp',pct(z.missing_return),pct(z.return_on_initial),pct(z.drawdown_initial),pct(z.peak_gross)])));
+ el('rank').innerHTML+=panel('补查次月退出后的敏感性','上表按原始月末截断。补查 12 月 1 日后，简单反转的 26 笔跨月交易有了退出价，另有 15 笔价格缺失、112 笔资金费未确认。假设每笔未知资金费合计支出 30 bp，比较不同价格损失情景。',table(['单边成本','价格缺失腿假设','累计净收益','净盈亏 USDT'],data.boundary.filter(z=>z.model==='plain'&&z.unknown_funding_bp===30).map(z=>[z.fee+' bp',pct(z.no_price_return),pct(z.return_initial),num(z.net_usd,2)])));
+}
+let page=0;
+function symbols(){
+ const all=data.events.filter(e=>!el('pool').value||e.sample===el('pool').value);
+ el('symbol').replaceChildren(new Option('全部',''),...Array.from(new Set(all.map(e=>e.symbol))).sort().map(s=>new Option(s,s)));
+}
+function risk(){
+ const x=data.events.filter(e=>(!el('pool').value||e.sample===el('pool').value)&&(!el('symbol').value||e.symbol===el('symbol').value)&&(!el('flag').value||el('flag').value===(e.range>=data.cut?'high':'low')));
+ const valid=x.filter(e=>e.adverse!==null), y=valid.map(e=>e.adverse);
+ const err=k=>mean(valid.map(e=>(e[k]-e.adverse)**2));
+ el('observed').innerHTML=cards([['有效 / 已评分',y.length+' / '+x.length,'缺失 '+(x.length-y.length)+' 笔'],['实际触及 −1%',pct(mean(y)),'入场起 30 分钟内'],['平均预测',pct(mean(valid.map(e=>e.range))),'含恢复期振幅比'],['Brier 改善',num(err('baseline')-err('range'),5),'大于零代表误差下降']]);
+ const buckets=[0,20,30,40,50,70,100];
+ el('calibration').innerHTML=table(['预测概率','有效笔数','预测均值','触及比例'],buckets.slice(1).map((end,i)=>{
+  const z=valid.filter(e=>100*e.range>=buckets[i]&&100*e.range<end), rate=mean(z.map(e=>e.adverse));
+  return [buckets[i]+'–'+end+'%',z.length,pct(mean(z.map(e=>e.range))),pct(rate)+(z.length?'<span class="bar"><i style="width:'+rate*100+'%"></i></span>':'')]}));
+ const pages=Math.max(1,Math.ceil(x.length/12));page=Math.max(0,Math.min(page,pages-1));
+ el('count').textContent=(page+1)+' / '+pages;el('prev').disabled=!page;el('next').disabled=page>=pages-1;
+ el('note').textContent='按确认时刻排序，下一分钟开盘入场。较高风险阈值为训练集第 75 百分位（'+pct(data.cut)+'），路径缺失不按未触及处理。';
+ el('tape').innerHTML=table(['确认 UTC','合约','振幅比','基准概率','模型概率','是否触及 −1%'],x.slice(page*12,page*12+12).map(e=>[e.decision,e.symbol,num(e.range_ratio,2),pct(e.baseline),e.range>=data.cut?'<span class="hot">'+pct(e.range)+'</span>':pct(e.range),e.adverse===null?'缺失':e.adverse?'触及':'未触及']));
+}
+function sizing(){
+ const rows=data.sizing.filter(e=>e.sample===el('book').value&&e.no_hour_cross===el('cross').checked), label={constant:'恒定仓位',baseline:'基准风险减仓',range:'加入振幅比减仓'};
+ el('budget').innerHTML=panel('相同总入场本金，风险和盈亏如何变化？','2026 年 1–11 月。超过各自训练阈值时仓位减半，再按事后完整样本匹配总名义本金。固定现金计账，不复利。只作归因对照。',table(['方案','完整事件','触及资金占比','平均不利幅度 bp','净 10 bp/笔','净 30 bp/笔','固定本金回撤'],rows.map(z=>[label[z.strategy],z.complete,pct(z.weighted_tail),num(z.path_loss_bp,2),num(z.bp_per_entry,2),num(z.stress_bp_per_entry,2),pct(z.drawdown_fixed_cash)])))+
+ '<p>较低的触及比例未带来更好的平均收益或回撤。跨整点样本使用历史资金费，未跨整点对照仅使用价格和假设交易成本。</p>';
+}
+for(const key of ['pool','symbol','flag']) el(key).onchange=()=>{page=0;if(key==='pool')symbols();risk()};
+el('prev').onclick=()=>{page--;risk()};el('next').onclick=()=>{page++;risk()};
+el('reset').onclick=()=>{page=0;el('pool').value='';el('flag').value='';symbols();risk()};
+el('book').onchange=el('cross').onchange=sizing;
+rank();symbols();risk();sizing();
+</script></html>
