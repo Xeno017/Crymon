@@ -1,9 +1,9 @@
 import pandas as pd
 import pytest
 
+from crypto_alpha.calendar_folds import make_folds, split_fold
 from crypto_alpha.strategy_allocation import allocate_family_scores
 from crypto_alpha.strategy_registry import FAMILIES, family_availability, family_scores
-from crypto_alpha.calendar_folds import make_folds, split_fold
 
 
 def test_family_registry_discloses_missing_sources_and_keeps_families_separate():

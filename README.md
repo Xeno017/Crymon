@@ -17,6 +17,7 @@ recorded alongside results.
 
 ## Portfolio and execution studies
 
+- [Controlled pressure regressions and frozen portfolio protocol](docs/PRESSURE_FMB.md)
 - [Research index and local dashboard](RESEARCH_LOCAL.md)
 - [Order flow, trend and single-asset concentration](docs/DIVERSIFICATION.md)
 - [Matched liquidation events and execution audit](docs/CASCADE_RESEARCH.md)
